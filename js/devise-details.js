@@ -1,0 +1,29 @@
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
+const devise = lire("devises").find((item) => item.id === id);
+
+if (!devise) {
+    window.location.href = "devises.html";
+} else {
+    function afficherDevise() {
+        document.querySelector("#detCode").textContent = devise.code;
+        document.querySelector("#detNom").textContent = devise.nom;
+        document.querySelector("#detTaux").textContent = devise.taux;
+    }
+
+    afficherDevise();
+    document.addEventListener("langueChangee", afficherDevise);
+
+    document.querySelector("#btnPdf").addEventListener("click", () => {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+
+        pdf.setFontSize(18);
+        pdf.text(t("titre_details_devise"), 20, 20);
+        pdf.setFontSize(12);
+        pdf.text(`${t("champ_code")} : ${devise.code}`, 20, 40);
+        pdf.text(`${t("champ_nom")} : ${devise.nom}`, 20, 50);
+        pdf.text(`${t("champ_taux_mad")} : ${devise.taux}`, 20, 60);
+        pdf.save(`devise-${devise.code}.pdf`);
+    });
+}

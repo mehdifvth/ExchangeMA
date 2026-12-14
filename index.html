@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="page_connexion">ExchangeMA - Connexion</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="login">
+      <h1>ExchangeMA</h1>
+      <select id="selectLangue">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+
+      <form id="formLogin">
+        <label for="email" data-i18n="champ_email">Adresse e-mail</label>
+        <input
+          type="email"
+          id="email"
+          data-i18n-placeholder="email_example"
+          placeholder="admin@app.com"
+        />
+
+        <label for="password" data-i18n="champ_mot_de_passe">Mot de passe</label>
+        <input
+          type="password"
+          id="password"
+          data-i18n-placeholder="mot_de_passe"
+          placeholder="Mot de passe"
+        />
+
+        <button type="submit" data-i18n="btn_se_connecter">Se connecter</button>
+      </form>
+
+      <p id="erreur"></p>
+    </main>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

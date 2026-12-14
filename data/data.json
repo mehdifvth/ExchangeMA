@@ -1,0 +1,30 @@
+{
+  "devises": [
+    { "id": 1, "code": "MAD", "nom": "Dirham marocain", "taux": 1 },
+    { "id": 2, "code": "EUR", "nom": "Euro", "taux": 0.092 },
+    { "id": 3, "code": "USD", "nom": "Dollar américain", "taux": 0.10 }
+  ],
+  "clients": [
+    { "id": 1, "nom": "mehdi", "tele": "0612345678", "ville": "CASABLANCA" },
+    { "id": 2, "nom": "yasser", "tele": "0623456789", "ville": "RABAT" },
+    { "id": 3, "nom": "soso", "tele": "0734567890", "ville": "MARRAKECH" },
+    { "id": 4, "nom": "simo", "tele": "0645678901", "ville": "CASABLANCA" },
+    { "id": 5, "nom": "ali", "tele": "0756789012", "ville": "RABAT" },
+    { "id": 6, "nom": "fatima", "tele": "0767890123", "ville": "MARRAKECH" }
+  ],
+  "agences": [
+  { "id": 1, "nom": "Agence Maarif", "ville": "Casablanca", "statut": "Ouverte" },
+  { "id": 2, "nom": "Agence Agdal", "ville": "Rabat", "statut": "Ouverte" },
+  { "id": 3, "nom": "Agence Guéliz", "ville": "Marrakech", "statut": "Fermée" }
+  ],
+  "employes": [
+  { "id": 1, "nom": "mehdi fathallah", "poste": "Caissier", "agence": "Agence Maarif" },
+  { "id": 2, "nom": "yasser ziane", "poste": "Responsable", "agence": "Agence Agdal" },
+  { "id": 3, "nom": "Omar Benali", "poste": "Conseiller", "agence": "Agence Guéliz" }
+  ],
+  "transactions": [
+  { "id": 1, "client": "mehdi", "source": "MAD", "cible": "EUR", "montant": 1000, "resultat": 92, "type": "Achat", "date": "2026-12-01" },
+  { "id": 2, "client": "yasser", "source": "EUR", "cible": "MAD", "montant": 200, "resultat": 2173.91, "type": "Vente", "date": "2026-12-03" },
+  { "id": 3, "client": "soso", "source": "MAD", "cible": "USD", "montant": 500, "resultat": 50, "type": "Achat", "date": "2026-12-05" }
+  ]
+}

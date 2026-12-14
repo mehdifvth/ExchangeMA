@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="page_dashboard">ExchangeMA - Tableau de bord</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <button id="btnMenu" aria-label="Menu">☰</button>
+      <h1>ExchangeMA</h1>
+      <div class="navbar-droite">
+        <span id="nomUtilisateur"></span>
+        <button id="btnTheme" type="button" aria-label="Mode sombre">🌙</button>
+        <select id="selectLangue">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="btnDeconnexion" data-i18n="deconnexion">Déconnexion</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <nav>
+          <ul>
+            <li><a href="dashboard.html" class="actif" data-i18n="menu_dashboard">Dashboard</a></li>
+            <li><a href="devises.html" data-i18n="menu_devises">Devises</a></li>
+            <li><a href="clients.html" data-i18n="menu_clients">Clients</a></li>
+            <li><a href="transactions.html" data-i18n="menu_transactions">Transactions</a></li>
+            <li><a href="agences.html" data-i18n="menu_agences">Agences</a></li>
+            <li><a href="employes.html" data-i18n="menu_employes">Employés</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <h2 data-i18n="tableau_bord">Tableau de bord</h2>
+
+        <div class="outils">
+          <select id="filtrePeriode">
+            <option value="tous" data-i18n="periode_tous">Toute la période</option>
+            <option value="jour" data-i18n="periode_jour">Aujourd'hui</option>
+            <option value="semaine" data-i18n="periode_semaine">7 derniers jours</option>
+            <option value="mois" data-i18n="periode_mois">30 derniers jours</option>
+            <option value="annee" data-i18n="periode_annee">12 derniers mois</option>
+          </select>
+
+          <select id="filtreDevise">
+            <option value="tous" data-i18n="filtre_devise_tous">Toutes les devises</option>
+            <option value="MAD">MAD</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+          </select>
+        </div>
+
+        <div class="cartes">
+          <div class="carte">
+            <h3 data-i18n="kpi_devises">Devises</h3>
+            <p id="kpiDevises">0</p>
+          </div>
+          <div class="carte">
+            <h3 data-i18n="kpi_clients">Clients</h3>
+            <p id="kpiClients">0</p>
+          </div>
+          <div class="carte">
+            <h3 data-i18n="kpi_agences">Agences</h3>
+            <p id="kpiAgences">0</p>
+          </div>
+          <div class="carte">
+            <h3 data-i18n="kpi_employes">Employés</h3>
+            <p id="kpiEmployes">0</p>
+          </div>
+          <div class="carte">
+            <h3 data-i18n="kpi_transactions">Transactions</h3>
+            <p id="kpiTransactions">0</p>
+          </div>
+          <div class="carte"><h3 data-i18n="kpi_volume">Volume total (MAD)</h3><p id="kpiVolume">0</p></div>
+        </div>
+
+        <div class="graphiques">
+          <div class="graphique">
+            <h3 data-i18n="graph_transactions_source">Transactions par devise source</h3>
+            <canvas id="graphPie"></canvas>
+          </div>
+          <div class="graphique">
+            <h3 data-i18n="graph_agences_statut">Agences par statut</h3>
+            <canvas id="graphDonut"></canvas>
+          </div>
+          <div class="graphique">
+            <h3 data-i18n="graph_employes_agence">Employés par agence</h3>
+            <canvas id="graphBar"></canvas>
+          </div>
+          <div class="graphique">
+            <h3 data-i18n="graph_transactions_date">Transactions par date</h3>
+            <canvas id="graphLine"></canvas>
+          </div>
+          <div class="graphique">
+            <h3 data-i18n="graph_montant_resultat">Montant et résultat</h3>
+            <canvas id="graphScatter"></canvas>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

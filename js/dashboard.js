@@ -1,0 +1,126 @@
+const filtrePeriode = document.querySelector("#filtrePeriode");
+const filtreDevise = document.querySelector("#filtreDevise");
+const JOURS = { jour: 0, semaine: 7, mois: 30, annee: 365 };
+const graphiques = {};
+
+function dessiner(id, config) {
+    if (graphiques[id]) graphiques[id].destroy();
+    graphiques[id] = new Chart(document.querySelector("#" + id), config);
+}
+
+function obtenirTransactions() {
+    let liste = lire("transactions");
+
+    if (filtrePeriode.value !== "tous") {
+        const limite = new Date();
+        limite.setDate(limite.getDate() - JOURS[filtrePeriode.value]);
+        const dateLimite = limite.toLocaleDateString("fr-CA");
+        liste = liste.filter((transaction) => transaction.date >= dateLimite);
+    }
+
+    if (filtreDevise.value !== "tous") {
+        liste = liste.filter((transaction) => transaction.source === filtreDevise.value);
+    }
+
+    return liste;
+}
+
+function compter(liste, champ) {
+    const comptes = liste.reduce((resultat, element) => {
+        const valeur = element[champ];
+        resultat[valeur] = (resultat[valeur] || 0) + 1;
+        return resultat;
+    }, {});
+
+    return {
+        labels: Object.keys(comptes),
+        valeurs: Object.values(comptes)
+    };
+}
+
+function calculerVolume(transactions) {
+    const devises = lire("devises");
+
+    return transactions.reduce((somme, transaction) => {
+        const devise = devises.find((item) => item.code === transaction.source);
+        return devise ? somme + transaction.montant / devise.taux : somme;
+    }, 0);
+}
+
+function afficherDashboard() {
+    const transactions = obtenirTransactions();
+
+    document.querySelector("#kpiDevises").textContent = lire("devises").length;
+    document.querySelector("#kpiClients").textContent = lire("clients").length;
+    document.querySelector("#kpiAgences").textContent = lire("agences").length;
+    document.querySelector("#kpiEmployes").textContent = lire("employes").length;
+    document.querySelector("#kpiTransactions").textContent = transactions.length;
+    document.querySelector("#kpiVolume").textContent = calculerVolume(transactions).toFixed(2);
+
+    const donneesPie = compter(transactions, "source");
+    dessiner("graphPie", {
+        type: "pie",
+        data: {
+            labels: donneesPie.labels,
+            datasets: [{ data: donneesPie.valeurs }]
+        }
+    });
+
+    const donneesDonut = compter(lire("agences"), "statut");
+    dessiner("graphDonut", {
+        type: "doughnut",
+        data: {
+            labels: donneesDonut.labels.map((statut) => {
+                if (statut === "Ouverte") return t("statut_ouverte");
+                if (statut === "Fermée") return t("statut_fermee");
+                return statut;
+            }),
+            datasets: [{ data: donneesDonut.valeurs }]
+        }
+    });
+
+    const donneesBar = compter(lire("employes"), "agence");
+    dessiner("graphBar", {
+        type: "bar",
+        data: {
+            labels: donneesBar.labels,
+            datasets: [{ label: t("graph_nb_employes"), data: donneesBar.valeurs }]
+        }
+    });
+
+    const donneesLine = compter(transactions, "date");
+    const datesTriees = [...donneesLine.labels].sort();
+    const valeursTriees = datesTriees.map((date) => {
+        const position = donneesLine.labels.indexOf(date);
+        return donneesLine.valeurs[position];
+    });
+    dessiner("graphLine", {
+        type: "line",
+        data: {
+            labels: datesTriees,
+            datasets: [{ label: t("graph_transactions_label"), data: valeursTriees }]
+        }
+    });
+
+    const points = transactions.map((transaction) => ({
+        x: transaction.montant,
+        y: transaction.resultat
+    }));
+    dessiner("graphScatter", {
+        type: "scatter",
+        data: {
+            datasets: [{ label: t("graph_montant_resultat_label"), data: points }]
+        }
+    });
+}
+
+async function chargerDashboard() {
+    await initialiserDonnees();
+    afficherDashboard();
+}
+
+filtrePeriode.addEventListener("change", afficherDashboard);
+filtreDevise.addEventListener("change", afficherDashboard);
+document.addEventListener("langueChangee", afficherDashboard);
+
+chargerDashboard();

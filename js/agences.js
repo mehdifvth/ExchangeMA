@@ -1,0 +1,287 @@
+// ===== Éléments de la page =====
+const corpsTableau = document.querySelector("#corpsTableau");
+const formagence = document.querySelector("#formagence");
+const messageForm = document.querySelector("#messageForm");
+const inputId = document.querySelector("#idModif");
+
+const inputNom = document.querySelector("#nom");
+const inputville = document.querySelector("#ville");
+const inputstatut = document.querySelector("#statut");
+
+const btnForm = document.querySelector("#btnForm");
+const btnAnnuler = document.querySelector("#btnAnnuler");
+const modal = document.querySelector("#modal");
+const modalTexte = document.querySelector("#modalTexte");
+const btnConfirmer = document.querySelector("#btnConfirmer");
+const btnNon = document.querySelector("#btnNon");
+
+const selectParPage = document.querySelector("#parPage");
+const btnPrecedent = document.querySelector("#btnPrecedent");
+const btnSuivant = document.querySelector("#btnSuivant");
+const infoPage = document.querySelector("#infoPage");
+
+const filtreVille = document.querySelector("#filtreVille");
+const filtreStatut = document.querySelector("#filtreStatut");
+
+
+let pageCourante = 1;
+
+let idASupprimer = null; // l'id en attente de confirmation
+
+// ===== Démarrage =====
+async function demarrer() {
+    await initialiserDonnees();
+    afficheragences();
+}
+
+const inputRecherche = document.querySelector("#recherche");
+
+let colonneTri = "nom"; // colonne actuellement triée
+let sensTri = 1;         // 1 = ascendant, -1 = descendant
+
+function obtenirListe() {
+    let liste = lire("agences");
+
+    const texte = inputRecherche.value.toLowerCase();
+
+    liste = liste.filter((agence) => {
+        return agence.nom.toLowerCase().includes(texte) ||
+            agence.ville.toLowerCase().includes(texte);
+    });
+
+    if (filtreVille.value !== "tous") {
+        liste = liste.filter((agence) => agence.ville === filtreVille.value);
+    }
+
+    if (filtreStatut.value !== "tous") {
+        liste = liste.filter((agence) => agence.statut === filtreStatut.value);
+    }
+
+    liste.sort((a, b) => {
+        if (a[colonneTri] < b[colonneTri]) return -1 * sensTri;
+        if (a[colonneTri] > b[colonneTri]) return 1 * sensTri;
+        return 0;
+    });
+
+    return liste;
+}
+
+// ===== Affichage =====
+function afficheragences() {
+    const liste = obtenirListe();
+    const parPage = Number(selectParPage.value);
+
+    // Nombre de pages (au minimum 1)
+    const nbPages = Math.max(1, Math.ceil(liste.length / parPage));
+
+    // Si on est sur une page qui n'existe plus, on revient à la dernière
+    if (pageCourante > nbPages) pageCourante = nbPages;
+
+    // La tranche de la page courante
+    const debut = (pageCourante - 1) * parPage;
+    const agences = liste.slice(debut, debut + parPage);
+
+    infoPage.textContent = `${t("page")} ${pageCourante} / ${nbPages}`;
+    btnPrecedent.disabled = pageCourante === 1;
+    btnSuivant.disabled = pageCourante === nbPages;
+
+    // Affichage du tableau
+    corpsTableau.innerHTML = "";
+
+    agences.forEach((agence) => {
+        const ligne = document.createElement("tr");
+        ligne.innerHTML = `
+            <td>${agence.nom}</td>
+            <td>${agence.ville}</td>
+            <td>${t(agence.statut === "Ouverte" ? "statut_ouverte" : "statut_fermee")}</td>
+            <td>
+                <a class="btn-voir" href="agence-details.html?id=${agence.id}">${t("btn_voir")}</a>
+                <button class="btn-modifier" data-id="${agence.id}">${t("btn_modifier")}</button>
+                <button class="btn-supprimer" data-id="${agence.id}">${t("btn_supprimer")}</button>
+            </td>
+        `;
+        corpsTableau.appendChild(ligne);
+    });
+}
+
+document.addEventListener("langueChangee", afficheragences);
+
+// ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
+function valider() {
+    const nom = inputNom.value.trim();
+    const ville = inputville.value.trim();
+
+    if (nom === "") return t("err_nom");
+    if (ville === "") return t("err_ville");
+    return "";
+}
+
+function reinitialiserFormulaire() {
+    formagence.reset();
+    inputId.value = "";
+    btnForm.dataset.i18n = "btn_ajouter";
+    btnForm.textContent = t("btn_ajouter");
+    btnAnnuler.hidden = true;
+}
+
+// ===== Validation en temps réel =====
+[inputNom, inputville, inputstatut].forEach((champ) => {
+    champ.addEventListener("input", () => {
+        messageForm.textContent = valider();
+    });
+});
+
+// ===== Envoi du formulaire (ajout OU modification) =====
+formagence.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const erreur = valider();
+    if (erreur !== "") {
+        messageForm.textContent = erreur;
+        return;
+    }
+
+    const donnees = {
+        nom: inputNom.value.trim(),
+        ville: inputville.value.trim(),
+        statut: inputstatut.value.trim(),
+    };
+
+    if (inputId.value === "") {
+        ajouter("agences", donnees);
+        messageForm.textContent = t("msg_agence_ajoute");
+    } else {
+        modifier("agences", Number(inputId.value), donnees);
+        messageForm.textContent = t("msg_agence_mise_a_jour");
+    }
+
+    reinitialiserFormulaire();
+    afficheragences();
+});
+
+btnAnnuler.addEventListener("click", () => {
+    reinitialiserFormulaire();
+    messageForm.textContent = "";
+});
+
+// ===== Clics dans le tableau (délégation d'événements) =====
+corpsTableau.addEventListener("click", (e) => {
+    const id = Number(e.target.dataset.id);
+
+    if (e.target.classList.contains("btn-modifier")) {
+        const agence = lire("agences").find((item) => item.id === id);
+        if (!agence) return;
+
+        inputNom.value = agence.nom;
+        inputville.value = agence.ville;
+        inputstatut.value = agence.statut;
+        inputId.value = String(agence.id);
+        btnForm.dataset.i18n = "btn_enregistrer";
+        btnForm.textContent = t("btn_enregistrer");
+        btnAnnuler.hidden = false;
+        messageForm.textContent = "";
+    }
+
+    if (e.target.classList.contains("btn-supprimer")) {
+        const agence = lire("agences").find((item) => item.id === id);
+        if (!agence) return;
+
+        idASupprimer = id;
+        modalTexte.textContent = `${t("confirm_suppr")} ${agence.nom} ?`;
+        modal.hidden = false;
+    }
+});
+
+// ===== Boutons de la modal =====
+btnConfirmer.addEventListener("click", () => {
+    if (idASupprimer !== null) {
+        supprimer("agences", idASupprimer);
+    }
+    modal.hidden = true;
+    idASupprimer = null;
+    messageForm.textContent = t("msg_agence_supprime");
+    afficheragences();
+});
+
+btnNon.addEventListener("click", () => {
+    modal.hidden = true;
+});
+
+// ===== Recherche en temps réel =====
+inputRecherche.addEventListener("input", () => {
+    pageCourante = 1;
+    afficheragences();
+});
+
+filtreVille.addEventListener("change", () => {
+    pageCourante = 1;
+    afficheragences();
+});
+
+filtreStatut.addEventListener("change", () => {
+    pageCourante = 1;
+    afficheragences();
+});
+
+// ===== Tri au clic sur les en-têtes =====
+document.querySelectorAll("th[data-colonne]").forEach((th) => {
+    th.addEventListener("click", () => {
+        // TODO 3 : changer la colonne ou inverser le sens
+        if (th.dataset.colonne === colonneTri) {
+            sensTri = -sensTri;
+        } else {
+            colonneTri = th.dataset.colonne;
+            sensTri = 1;
+        }
+
+        afficheragences();
+    });
+});
+
+
+btnPrecedent.addEventListener("click", () => {
+    pageCourante--;
+    afficheragences();
+});
+
+btnSuivant.addEventListener("click", () => {
+    pageCourante++;
+    afficheragences();
+});
+
+selectParPage.addEventListener("change", () => {
+    pageCourante = 1;
+    afficheragences();
+});
+
+const btnExport = document.querySelector("#btnExport");
+
+function exporterCSV() {
+    const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
+
+    // L'en-tête du fichier
+    const lignes = [`${t("col_nom")},${t("col_ville")},${t("col_statut")}`];
+
+    // TODO : une ligne par agence
+    liste.forEach((d) => lignes.push(`${d.nom},"${d.ville}",${d.statut}`));
+
+    // On colle toutes les lignes avec un saut de ligne entre chacune
+    const contenu = lignes.join("\n");
+
+    // On crée le fichier en mémoire et on le télécharge
+    const blob = new Blob(["\uFEFF" + contenu], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+
+    const lien = document.createElement("a");
+    lien.href = url;
+    lien.download = "agences.csv";
+    lien.click();
+
+    URL.revokeObjectURL(url);
+}
+
+btnExport.addEventListener("click", exporterCSV);
+
+
+
+demarrer();

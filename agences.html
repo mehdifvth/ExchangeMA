@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="page_agences">ExchangeMA - Agences</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <button id="btnMenu" aria-label="Menu">☰</button>
+      <h1>ExchangeMA</h1>
+      <div class="navbar-droite">
+        <span id="nomUtilisateur"></span>
+        <button id="btnTheme" type="button" aria-label="Mode sombre">🌙</button>
+        <select id="selectLangue">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="btnDeconnexion" data-i18n="deconnexion">Déconnexion</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <nav>
+          <ul>
+            <li><a href="dashboard.html" data-i18n="menu_dashboard">Dashboard</a></li>
+            <li><a href="devises.html" data-i18n="menu_devises">Devises</a></li>
+            <li><a href="clients.html" data-i18n="menu_clients">Clients</a></li>
+            <li><a href="transactions.html" data-i18n="menu_transactions">Transactions</a></li>
+            <li><a href="agences.html" class="actif" data-i18n="menu_agences">Agences</a></li>
+            <li><a href="employes.html" data-i18n="menu_employes">Employés</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <h2 data-i18n="titre_agences">Agences</h2>
+
+        <form id="formagence" class="formulaire">
+          <input type="hidden" id="idModif" />
+
+          <label for="nom" data-i18n="champ_nom">Nom</label>
+          <input type="text" id="nom" />
+
+          <label for="ville" data-i18n="champ_ville">Ville</label>
+          <input type="text" id="ville" />
+
+          <label for="statut" data-i18n="champ_statut">Statut</label>
+          <select id="statut">
+            <option value="Ouverte" data-i18n="statut_ouverte">Ouverte</option>
+            <option value="Fermée" data-i18n="statut_fermee">Fermée</option>
+          </select>
+
+          <p id="messageForm"></p>
+
+          <button type="submit" id="btnForm" data-i18n="btn_ajouter">Ajouter</button>
+          <button type="button" id="btnAnnuler" data-i18n="btn_annuler" hidden>Annuler</button>
+        </form>
+
+        <div class="outils">
+          <input
+            type="text"
+            id="recherche"
+            data-i18n-placeholder="recherche_agence"
+            placeholder="Rechercher une agence..."
+          />
+
+          <select id="filtreVille">
+            <option value="tous" data-i18n="filtre_ville_tous">Toutes les villes</option>
+            <option value="Casablanca">Casablanca</option>
+            <option value="Rabat">Rabat</option>
+            <option value="Marrakech">Marrakech</option>
+          </select>
+
+          <select id="filtreStatut">
+            <option value="tous" data-i18n="filtre_statut_tous">Tous les statuts</option>
+            <option value="Ouverte" data-i18n="statut_ouverte">Ouverte</option>
+            <option value="Fermée" data-i18n="statut_fermee">Fermée</option>
+          </select>
+
+          <button type="button" id="btnExport" data-i18n="btn_export">Exporter en CSV</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th data-colonne="nom" data-i18n="col_nom">Nom</th>
+              <th data-colonne="ville" data-i18n="col_ville">Ville</th>
+              <th data-colonne="statut" data-i18n="col_statut">Statut</th>
+              <th data-i18n="col_actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="corpsTableau"></tbody>
+        </table>
+        <div class="pagination">
+          <label for="parPage" data-i18n="par_page">Par page :</label>
+          <select id="parPage">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+
+          <button type="button" id="btnPrecedent" data-i18n="precedent">Précédent</button>
+          <span id="infoPage"></span>
+          <button type="button" id="btnSuivant" data-i18n="suivant">Suivant</button>
+        </div>
+      </main>
+    </div>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-contenu">
+        <p id="modalTexte"></p>
+        <button type="button" id="btnConfirmer" data-i18n="btn_confirmer">Oui, supprimer</button>
+        <button type="button" id="btnNon" data-i18n="btn_non">Non</button>
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/agences.js"></script>
+  </body>
+</html>
