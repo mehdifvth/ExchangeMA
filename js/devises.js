@@ -295,4 +295,50 @@ function exporterCSV() {
 
 btnExport.addEventListener("click", exporterCSV);
 
+const btnTaux = document.querySelector("#btnTaux");
+const messageTaux = document.querySelector("#messageTaux");
+
+function afficherMessageTaux(cle, etat) {
+    messageTaux.dataset.i18n = cle;
+    messageTaux.textContent = t(cle);
+    messageTaux.classList.remove("chargement", "succes", "erreur");
+    messageTaux.classList.add(etat);
+    messageTaux.hidden = false;
+}
+
+async function actualiserTaux() {
+    btnTaux.disabled = true;
+    btnTaux.setAttribute("aria-busy", "true");
+    afficherMessageTaux("maj_en_cours", "chargement");
+
+    try {
+        // 1. On demande les taux à l'API (1 MAD = combien de chaque devise)
+        const reponse = await fetch("https://open.er-api.com/v6/latest/MAD");
+        const data = await reponse.json();
+
+        if (data.result !== "success") throw new Error("Erreur API");
+
+        // 2. Pour chaque devise de ta liste, on remplace le taux
+        const devises = lire("devises").map((d) => {
+            if (data.rates[d.code]) {
+                return { ...d, taux: data.rates[d.code] };
+            }
+            return d; // devise inconnue de l'API : on ne change rien
+        });
+
+        // 3. On sauvegarde et on réaffiche
+        sauvegarder("devises", devises);
+        afficherDevises();
+        afficherMessageTaux("maj_ok", "succes");
+    } catch (erreur) {
+        console.error("Impossible d'actualiser les taux", erreur);
+        afficherMessageTaux("maj_erreur", "erreur");
+    } finally {
+        btnTaux.disabled = false;
+        btnTaux.removeAttribute("aria-busy");
+    }
+}
+
+btnTaux.addEventListener("click", actualiserTaux);
+
 demarrer();

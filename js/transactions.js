@@ -2,6 +2,7 @@
 const corpsTableau = document.querySelector("#corpsTableau");
 const formtransaction = document.querySelector("#formtransaction");
 const messageForm = document.querySelector("#messageForm");
+const messageTransaction = document.querySelector("#messageTransaction");
 const inputId = document.querySelector("#idModif");
 
 const inputClient = document.querySelector("#client");
@@ -29,6 +30,14 @@ const filtreCible = document.querySelector("#filtreCible");
 let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
+
+function afficherNotificationTransaction(cle, etat) {
+    messageTransaction.dataset.i18n = cle;
+    messageTransaction.textContent = t(cle);
+    messageTransaction.classList.remove("chargement", "succes", "erreur");
+    messageTransaction.classList.add(etat);
+    messageTransaction.hidden = false;
+}
 
 
 
@@ -175,6 +184,7 @@ function reinitialiserFormulaire() {
 // ===== Validation en temps réel =====
 [inputClient, selectSource, selectCible, inputMontant, inputDate].forEach((champ) => {
     champ.addEventListener("input", () => {
+        messageTransaction.hidden = true;
         messageForm.textContent = valider();
     });
 });
@@ -198,6 +208,7 @@ formtransaction.addEventListener("submit", (e) => {
 
     const erreur = valider();
     if (erreur !== "") {
+        messageTransaction.hidden = true;
         messageForm.textContent = erreur;
         return;
     }
@@ -214,12 +225,13 @@ formtransaction.addEventListener("submit", (e) => {
 
     if (inputId.value === "") {
         ajouter("transactions", donnees);
-        messageForm.textContent = t("msg_transaction_ajoute");
+        afficherNotificationTransaction("msg_transaction_ajoute", "succes");
     } else {
         modifier("transactions", Number(inputId.value), donnees);
-        messageForm.textContent = t("msg_transaction_mise_a_jour");
+        afficherNotificationTransaction("msg_transaction_mise_a_jour", "succes");
     }
 
+    messageForm.textContent = "";
     reinitialiserFormulaire();
     affichertransactions();
 });
@@ -227,6 +239,7 @@ formtransaction.addEventListener("submit", (e) => {
 btnAnnuler.addEventListener("click", () => {
     reinitialiserFormulaire();
     messageForm.textContent = "";
+    messageTransaction.hidden = true;
 });
 
 // ===== Clics dans le tableau (délégation d'événements) =====
@@ -247,6 +260,7 @@ corpsTableau.addEventListener("click", (e) => {
         btnForm.textContent = t("btn_enregistrer");
         btnAnnuler.hidden = false;
         messageForm.textContent = "";
+        messageTransaction.hidden = true;
     }
 
     if (e.target.classList.contains("btn-supprimer")) {
@@ -266,7 +280,7 @@ btnConfirmer.addEventListener("click", () => {
     }
     modal.hidden = true;
     idASupprimer = null;
-    messageForm.textContent = t("msg_transaction_supprime");
+    afficherNotificationTransaction("msg_transaction_supprime", "succes");
     affichertransactions();
 });
 

@@ -26,12 +26,24 @@
       <aside class="sidebar">
         <nav>
           <ul>
-            <li><a href="dashboard.html" data-i18n="menu_dashboard">Dashboard</a></li>
-            <li><a href="devises.html" class="actif" data-i18n="menu_devises">Devises</a></li>
+            <li>
+              <a href="dashboard.html" data-i18n="menu_dashboard">Dashboard</a>
+            </li>
+            <li>
+              <a href="devises.html" class="actif" data-i18n="menu_devises"
+                >Devises</a
+              >
+            </li>
             <li><a href="clients.html" data-i18n="menu_clients">Clients</a></li>
-            <li><a href="transactions.html" data-i18n="menu_transactions">Transactions</a></li>
+            <li>
+              <a href="transactions.html" data-i18n="menu_transactions"
+                >Transactions</a
+              >
+            </li>
             <li><a href="agences.html" data-i18n="menu_agences">Agences</a></li>
-            <li><a href="employes.html" data-i18n="menu_employes">Employés</a></li>
+            <li>
+              <a href="employes.html" data-i18n="menu_employes">Employés</a>
+            </li>
           </ul>
         </nav>
       </aside>
@@ -59,7 +71,9 @@
             placeholder="Ex : Euro"
           />
 
-          <label for="taux" data-i18n="champ_taux_mad">Taux (par rapport au MAD)</label>
+          <label for="taux" data-i18n="champ_taux_mad"
+            >Taux (par rapport au MAD)</label
+          >
           <input
             type="number"
             id="taux"
@@ -70,8 +84,12 @@
 
           <p id="messageForm"></p>
 
-          <button type="submit" id="btnForm" data-i18n="btn_ajouter">Ajouter</button>
-          <button type="button" id="btnAnnuler" data-i18n="btn_annuler" hidden>Annuler</button>
+          <button type="submit" id="btnForm" data-i18n="btn_ajouter">
+            Ajouter
+          </button>
+          <button type="button" id="btnAnnuler" data-i18n="btn_annuler" hidden>
+            Annuler
+          </button>
         </form>
 
         <div class="outils">
@@ -83,19 +101,37 @@
           />
 
           <select id="filtreTaux">
-            <option value="tous" data-i18n="filtre_taux_tous">Tous les taux</option>
-            <option value="sup" data-i18n="filtre_taux_sup">Taux supérieur à 1</option>
-            <option value="inf" data-i18n="filtre_taux_inf">Taux inférieur à 1</option>
+            <option value="tous" data-i18n="filtre_taux_tous">
+              Tous les taux
+            </option>
+            <option value="sup" data-i18n="filtre_taux_sup">
+              Taux supérieur à 1
+            </option>
+            <option value="inf" data-i18n="filtre_taux_inf">
+              Taux inférieur à 1
+            </option>
           </select>
 
           <select id="filtreType">
-            <option value="tous" data-i18n="filtre_type_tous">Toutes les devises</option>
-            <option value="principales" data-i18n="filtre_type_principales">Principales (MAD, EUR, USD)</option>
-            <option value="autres" data-i18n="filtre_type_autres">Autres</option>
+            <option value="tous" data-i18n="filtre_type_tous">
+              Toutes les devises
+            </option>
+            <option value="principales" data-i18n="filtre_type_principales">
+              Principales (MAD, EUR, USD)
+            </option>
+            <option value="autres" data-i18n="filtre_type_autres">
+              Autres
+            </option>
           </select>
-
-          <button type="button" id="btnExport" data-i18n="btn_export">Exporter en CSV</button>
+          <button type="button" id="btnTaux" data-i18n="btn_taux">
+            Actualiser les taux
+          </button>
+          <button type="button" id="btnExport" data-i18n="btn_export">
+            Exporter en CSV
+          </button>
         </div>
+
+        <p id="messageTaux" class="notification" role="status" aria-live="polite" hidden></p>
 
         <table>
           <thead>
@@ -116,17 +152,32 @@
             <option value="50">50</option>
           </select>
 
-          <button type="button" id="btnPrecedent" data-i18n="precedent">Précédent</button>
+          <button type="button" id="btnPrecedent" data-i18n="precedent">
+            Précédent
+          </button>
           <span id="infoPage"></span>
-          <button type="button" id="btnSuivant" data-i18n="suivant">Suivant</button>
+          <button type="button" id="btnSuivant" data-i18n="suivant">
+            Suivant
+          </button>
         </div>
+        <p class="source">
+          Taux fournis par
+          <a
+            href="https://www.exchangerate-api.com"
+            target="_blank"
+            rel="noopener"
+            >ExchangeRate-API</a
+          >
+        </p>
       </main>
     </div>
 
     <div id="modal" class="modal" hidden>
       <div class="modal-contenu">
         <p id="modalTexte"></p>
-        <button type="button" id="btnConfirmer" data-i18n="btn_confirmer">Oui, supprimer</button>
+        <button type="button" id="btnConfirmer" data-i18n="btn_confirmer">
+          Oui, supprimer
+        </button>
         <button type="button" id="btnNon" data-i18n="btn_non">Non</button>
       </div>
     </div>

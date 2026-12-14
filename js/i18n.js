@@ -162,6 +162,10 @@ const traductions = {
         retour: "Retour",
         export_pdf: "Exporter en PDF",
         vers: "vers",
+        btn_taux: "Actualiser les taux",
+        maj_en_cours: "Mise à jour des taux...",
+        maj_ok: "Taux mis à jour",
+        maj_erreur: "Impossible de récupérer les taux (vérifie ta connexion)",
     },
     en: {
         // ===== dans en: { ... } =====
@@ -326,6 +330,10 @@ const traductions = {
         retour: "Back",
         export_pdf: "Export PDF",
         vers: "to",
+        btn_taux: "Refresh rates",
+        maj_en_cours: "Updating rates...",
+        maj_ok: "Rates updated",
+        maj_erreur: "Could not fetch rates (check your connection)",
     },
     ar: {
         // ===== dans ar: { ... } =====
@@ -490,6 +498,10 @@ const traductions = {
         retour: "رجوع",
         export_pdf: "تصدير PDF",
         vers: "إلى",
+        btn_taux: "تحديث الأسعار",
+        maj_en_cours: "جارٍ تحديث الأسعار...",
+        maj_ok: "تم تحديث الأسعار",
+        maj_erreur: "تعذر جلب الأسعار (تحقق من الاتصال)",
     }
 };
 
