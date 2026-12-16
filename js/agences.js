@@ -2,6 +2,7 @@
 const corpsTableau = document.querySelector("#corpsTableau");
 const formagence = document.querySelector("#formagence");
 const messageForm = document.querySelector("#messageForm");
+const messageAgence = document.querySelector("#messageAgence");
 const inputId = document.querySelector("#idModif");
 
 const inputNom = document.querySelector("#nom");
@@ -27,6 +28,14 @@ const filtreStatut = document.querySelector("#filtreStatut");
 let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
+
+function afficherNotificationAgence(cle) {
+    messageAgence.dataset.i18n = cle;
+    messageAgence.textContent = t(cle);
+    messageAgence.classList.remove("chargement", "succes", "erreur");
+    messageAgence.classList.add("succes");
+    messageAgence.hidden = false;
+}
 
 // ===== Démarrage =====
 async function demarrer() {
@@ -127,6 +136,7 @@ function reinitialiserFormulaire() {
 // ===== Validation en temps réel =====
 [inputNom, inputville, inputstatut].forEach((champ) => {
     champ.addEventListener("input", () => {
+        messageAgence.hidden = true;
         messageForm.textContent = valider();
     });
 });
@@ -137,6 +147,7 @@ formagence.addEventListener("submit", (e) => {
 
     const erreur = valider();
     if (erreur !== "") {
+        messageAgence.hidden = true;
         messageForm.textContent = erreur;
         return;
     }
@@ -149,12 +160,13 @@ formagence.addEventListener("submit", (e) => {
 
     if (inputId.value === "") {
         ajouter("agences", donnees);
-        messageForm.textContent = t("msg_agence_ajoute");
+        afficherNotificationAgence("msg_agence_ajoute");
     } else {
         modifier("agences", Number(inputId.value), donnees);
-        messageForm.textContent = t("msg_agence_mise_a_jour");
+        afficherNotificationAgence("msg_agence_mise_a_jour");
     }
 
+    messageForm.textContent = "";
     reinitialiserFormulaire();
     afficheragences();
 });
@@ -162,6 +174,7 @@ formagence.addEventListener("submit", (e) => {
 btnAnnuler.addEventListener("click", () => {
     reinitialiserFormulaire();
     messageForm.textContent = "";
+    messageAgence.hidden = true;
 });
 
 // ===== Clics dans le tableau (délégation d'événements) =====
@@ -180,6 +193,7 @@ corpsTableau.addEventListener("click", (e) => {
         btnForm.textContent = t("btn_enregistrer");
         btnAnnuler.hidden = false;
         messageForm.textContent = "";
+        messageAgence.hidden = true;
     }
 
     if (e.target.classList.contains("btn-supprimer")) {
@@ -199,7 +213,7 @@ btnConfirmer.addEventListener("click", () => {
     }
     modal.hidden = true;
     idASupprimer = null;
-    messageForm.textContent = t("msg_agence_supprime");
+    afficherNotificationAgence("msg_agence_supprime");
     afficheragences();
 });
 

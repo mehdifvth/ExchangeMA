@@ -138,6 +138,7 @@ function reinitialiserFormulaire() {
 // ===== Validation en temps réel =====
 [inputCode, inputNom, inputTaux].forEach((champ) => {
     champ.addEventListener("input", () => {
+        messageTaux.hidden = true;
         messageForm.textContent = valider();
     });
 });
@@ -160,12 +161,13 @@ formDevise.addEventListener("submit", (e) => {
 
     if (inputId.value === "") {
         ajouter("devises", donnees);
-        messageForm.textContent = t("msg_devise_ajoute");
+        afficherMessageTaux("msg_devise_ajoute", "succes");
     } else {
         modifier("devises", Number(inputId.value), donnees);
-        messageForm.textContent = t("msg_devise_mis_a_jour");
+        afficherMessageTaux("msg_devise_mis_a_jour", "succes");
     }
 
+    messageForm.textContent = "";
     reinitialiserFormulaire();
     afficherDevises();
 });
@@ -173,6 +175,7 @@ formDevise.addEventListener("submit", (e) => {
 btnAnnuler.addEventListener("click", () => {
     reinitialiserFormulaire();
     messageForm.textContent = "";
+    messageTaux.hidden = true;
 });
 
 // ===== Clics dans le tableau (délégation d'événements) =====
@@ -191,6 +194,7 @@ corpsTableau.addEventListener("click", (e) => {
         btnForm.textContent = t("btn_enregistrer");
         btnAnnuler.hidden = false;
         messageForm.textContent = "";
+        messageTaux.hidden = true;
     }
 
     if (e.target.classList.contains("btn-supprimer")) {
@@ -210,7 +214,7 @@ btnConfirmer.addEventListener("click", () => {
     }
     modal.hidden = true;
     idASupprimer = null;
-    messageForm.textContent = t("msg_devise_supprime");
+    afficherMessageTaux("msg_devise_supprime", "succes");
     afficherDevises();
 });
 
@@ -305,6 +309,12 @@ function afficherMessageTaux(cle, etat) {
     messageTaux.classList.add(etat);
     messageTaux.hidden = false;
 }
+
+document.addEventListener("langueChangee", () => {
+    if (!messageTaux.hidden && messageTaux.dataset.i18n) {
+        messageTaux.textContent = t(messageTaux.dataset.i18n);
+    }
+});
 
 async function actualiserTaux() {
     btnTaux.disabled = true;

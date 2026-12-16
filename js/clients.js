@@ -2,6 +2,7 @@
 const corpsTableau = document.querySelector("#corpsTableau");
 const formclient = document.querySelector("#formclient");
 const messageForm = document.querySelector("#messageForm");
+const messageClient = document.querySelector("#messageClient");
 const inputId = document.querySelector("#idModif");
 
 const inputNom = document.querySelector("#nom");
@@ -26,6 +27,14 @@ const filtreOperateur = document.querySelector("#filtreOperateur");
 let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
+
+function afficherNotificationClient(cle) {
+    messageClient.dataset.i18n = cle;
+    messageClient.textContent = t(cle);
+    messageClient.classList.remove("chargement", "succes", "erreur");
+    messageClient.classList.add("succes");
+    messageClient.hidden = false;
+}
 
 // ===== Démarrage =====
 async function demarrer() {
@@ -135,6 +144,7 @@ function reinitialiserFormulaire() {
 // ===== Validation en temps réel =====
 [inputNom, inputTele, inputVille].forEach((champ) => {
     champ.addEventListener("input", () => {
+        messageClient.hidden = true;
         messageForm.textContent = valider();
     });
 });
@@ -145,6 +155,7 @@ formclient.addEventListener("submit", (e) => {
 
     const erreur = valider();
     if (erreur !== "") {
+        messageClient.hidden = true;
         messageForm.textContent = erreur;
         return;
     }
@@ -157,12 +168,13 @@ formclient.addEventListener("submit", (e) => {
 
     if (inputId.value === "") {
         ajouter("clients", donnees);
-        messageForm.textContent = t("msg_client_ajoute");
+        afficherNotificationClient("msg_client_ajoute");
     } else {
         modifier("clients", Number(inputId.value), donnees);
-        messageForm.textContent = t("msg_client_mis_a_jour");
+        afficherNotificationClient("msg_client_mis_a_jour");
     }
 
+    messageForm.textContent = "";
     reinitialiserFormulaire();
     afficherclients();
 });
@@ -170,6 +182,7 @@ formclient.addEventListener("submit", (e) => {
 btnAnnuler.addEventListener("click", () => {
     reinitialiserFormulaire();
     messageForm.textContent = "";
+    messageClient.hidden = true;
 });
 
 // ===== Clics dans le tableau (délégation d'événements) =====
@@ -188,6 +201,7 @@ corpsTableau.addEventListener("click", (e) => {
         btnForm.textContent = t("btn_enregistrer");
         btnAnnuler.hidden = false;
         messageForm.textContent = "";
+        messageClient.hidden = true;
     }
 
     if (e.target.classList.contains("btn-supprimer")) {
@@ -207,7 +221,7 @@ btnConfirmer.addEventListener("click", () => {
     }
     modal.hidden = true;
     idASupprimer = null;
-    messageForm.textContent = t("msg_client_supprime");
+    afficherNotificationClient("msg_client_supprime");
     afficherclients();
 });
 
