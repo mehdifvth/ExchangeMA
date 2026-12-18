@@ -3,16 +3,18 @@ const filtreDevise = document.querySelector("#filtreDevise");
 const JOURS = { jour: 0, semaine: 7, mois: 30, annee: 365 };
 const graphiques = {};
 
-/** Crée ou remplace un graphique Chart.js dans un élément donné. */
+/** Fonction 1 — Crée ou remplace un graphique Chart.js dans un élément donné. */
 function dessiner(id, config) {
+    // Si la condition suivante est vraie
     if (graphiques[id]) graphiques[id].destroy();
     graphiques[id] = new Chart(document.querySelector("#" + id), config);
 }
 
-/** Retourne les transactions filtrées selon la période et la devise sélectionnées. */
+/** Fonction 2 — Retourne les transactions filtrées selon la période et la devise sélectionnées. */
 function obtenirTransactions() {
     let liste = lire("transactions");
 
+    // Si la condition suivante est vraie
     if (filtrePeriode.value !== "tous") {
         const limite = new Date();
         limite.setDate(limite.getDate() - JOURS[filtrePeriode.value]);
@@ -20,6 +22,7 @@ function obtenirTransactions() {
         liste = liste.filter((transaction) => transaction.date >= dateLimite);
     }
 
+    // Si la condition suivante est vraie
     if (filtreDevise.value !== "tous") {
         liste = liste.filter((transaction) => transaction.source === filtreDevise.value);
     }
@@ -27,7 +30,7 @@ function obtenirTransactions() {
     return liste;
 }
 
-/** Compte les occurrences d'une propriété et sépare les étiquettes des valeurs. */
+/** Fonction 3 — Compte les occurrences d'une propriété et sépare les étiquettes des valeurs. */
 function compter(liste, champ) {
     const comptes = liste.reduce((resultat, element) => {
         const valeur = element[champ];
@@ -41,7 +44,7 @@ function compter(liste, champ) {
     };
 }
 
-/** Calcule le volume total des transactions converti dans une devise de référence. */
+/** Fonction 4 — Calcule le volume total des transactions converti dans une devise de référence. */
 function calculerVolume(transactions) {
     const devises = lire("devises");
 
@@ -51,7 +54,7 @@ function calculerVolume(transactions) {
     }, 0);
 }
 
-/** Met à jour les indicateurs clés et tous les graphiques du tableau de bord. */
+/** Fonction 5 — Met à jour les indicateurs clés et tous les graphiques du tableau de bord. */
 function afficherDashboard() {
     const transactions = obtenirTransactions();
 
@@ -76,7 +79,9 @@ function afficherDashboard() {
         type: "doughnut",
         data: {
             labels: donneesDonut.labels.map((statut) => {
+                // Si la condition suivante est vraie
                 if (statut === "Ouverte") return t("statut_ouverte");
+                // Si la condition suivante est vraie
                 if (statut === "Fermée") return t("statut_fermee");
                 return statut;
             }),
@@ -119,7 +124,7 @@ function afficherDashboard() {
     });
 }
 
-/** Initialise les données, puis affiche le tableau de bord une première fois. */
+/** Fonction 6 — Initialise les données, puis affiche le tableau de bord une première fois. */
 async function chargerDashboard() {
     await initialiserDonnees();
     afficherDashboard();

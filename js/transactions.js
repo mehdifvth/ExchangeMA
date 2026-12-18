@@ -31,7 +31,7 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
-/** Affiche une notification localisée après une opération sur une transaction. */
+/** Fonction 1 — Affiche une notification localisée après une opération sur une transaction. */
 function afficherNotificationTransaction(cle, etat) {
     messageTransaction.dataset.i18n = cle;
     messageTransaction.textContent = t(cle);
@@ -40,7 +40,7 @@ function afficherNotificationTransaction(cle, etat) {
     messageTransaction.hidden = false;
 }
 
-/** Remplit la liste des clients disponibles dans le formulaire. */
+/** Fonction 2 — Remplit la liste des clients disponibles dans le formulaire. */
 function remplirClients() {
     const clients = lire("clients");
 
@@ -52,7 +52,7 @@ function remplirClients() {
     });
 }
 
-/** Remplit les sélecteurs de devises source, cible et filtre. */
+/** Fonction 3 — Remplit les sélecteurs de devises source, cible et filtre. */
 function remplirDevises() {
     const devises = lire("devises");
     const selecteursDevise = [selectSource, selectCible, filtreSource, filtreCible];
@@ -69,6 +69,7 @@ function remplirDevises() {
             selecteur.appendChild(option);
         });
 
+        // Si la condition suivante est vraie
         if (devises.some((devise) => devise.code === valeurSelectionnee)) {
             selecteur.value = valeurSelectionnee;
         }
@@ -76,7 +77,7 @@ function remplirDevises() {
 }
 
 // ===== Démarrage =====
-/** Initialise les données, remplit les sélecteurs puis affiche les transactions. */
+/** Fonction 4 — Initialise les données, remplit les sélecteurs puis affiche les transactions. */
 async function demarrer() {
     await initialiserDonnees();
     remplirClients();
@@ -89,7 +90,7 @@ const inputRecherche = document.querySelector("#recherche");
 let colonneTri = "client"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
-/** Recherche, filtre et trie les transactions selon les contrôles de la page. */
+/** Fonction 5 — Recherche, filtre et trie les transactions selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("transactions");
 
@@ -100,16 +101,20 @@ function obtenirListe() {
             transaction.source.toLowerCase().includes(texte);
     });
 
+    // Si la condition suivante est vraie
     if (filtreSource.value !== "tous") {
         liste = liste.filter((transaction) => transaction.source === filtreSource.value);
     }
 
+    // Si la condition suivante est vraie
     if (filtreCible.value !== "tous") {
         liste = liste.filter((transaction) => transaction.cible === filtreCible.value);
     }
 
     liste.sort((a, b) => {
+        // Si la condition suivante est vraie
         if (a[colonneTri] < b[colonneTri]) return -1 * sensTri;
+        // Si la condition suivante est vraie
         if (a[colonneTri] > b[colonneTri]) return 1 * sensTri;
         return 0;
     });
@@ -118,7 +123,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
-/** Affiche la page courante des transactions dans le tableau avec pagination. */
+/** Fonction 6 — Affiche la page courante des transactions dans le tableau avec pagination. */
 function affichertransactions() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -162,7 +167,7 @@ function affichertransactions() {
 document.addEventListener("langueChangee", affichertransactions);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
-/** Vérifie les données obligatoires du formulaire de transaction. */
+/** Fonction 7 — Vérifie les données obligatoires du formulaire de transaction. */
 function valider() {
     const client = inputClient.value.trim();
     const date = inputDate.value.trim();
@@ -170,15 +175,20 @@ function valider() {
     const source = selectSource.value.trim();
     const cible = selectCible.value.trim();
 
+    // Si la condition suivante est vraie
     if (client === "") return t("err_client");
+    // Si la condition suivante est vraie
     if (date === "") return t("err_date");
+    // Si la condition suivante est vraie
     if (!(Number(montant) > 0)) return t("err_montant");
+    // Si la condition suivante est vraie
     if (source === "" || cible === "") return t("err_devises_requises");
+    // Si la condition suivante est vraie
     if (source === cible) return t("err_devises_identiques");
     return "";
 }
 
-/** Remet le formulaire transaction en mode ajout et efface ses messages. */
+/** Fonction 8 — Remet le formulaire transaction en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formtransaction.reset();
     inputId.value = "";
@@ -194,7 +204,7 @@ function reinitialiserFormulaire() {
         messageForm.textContent = valider();
     });
 });
-/** Calcule le montant converti à partir des taux des devises source et cible. */
+/** Fonction 9 — Calcule le montant converti à partir des taux des devises source et cible. */
 function calculerResultat(montant, source, cible) {
     const devises = lire("devises");
 
@@ -214,6 +224,7 @@ formtransaction.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const erreur = valider();
+    // Si la condition suivante est vraie
     if (erreur !== "") {
         messageTransaction.hidden = true;
         messageForm.textContent = erreur;
@@ -230,9 +241,11 @@ formtransaction.addEventListener("submit", (e) => {
     date: inputDate.value,
 };
 
+    // Si la condition suivante est vraie
     if (inputId.value === "") {
         ajouter("transactions", donnees);
         afficherNotificationTransaction("msg_transaction_ajoute", "succes");
+    // Sinon : si la condition precedente est fausse
     } else {
         modifier("transactions", Number(inputId.value), donnees);
         afficherNotificationTransaction("msg_transaction_mise_a_jour", "succes");
@@ -253,8 +266,10 @@ btnAnnuler.addEventListener("click", () => {
 corpsTableau.addEventListener("click", (e) => {
     const id = Number(e.target.dataset.id);
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-modifier")) {
         const transaction = lire("transactions").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!transaction) return;
 
         inputClient.value = transaction.client;
@@ -270,8 +285,10 @@ corpsTableau.addEventListener("click", (e) => {
         messageTransaction.hidden = true;
     }
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-supprimer")) {
         const transaction = lire("transactions").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!transaction) return;
 
         idASupprimer = id;
@@ -282,6 +299,7 @@ corpsTableau.addEventListener("click", (e) => {
 
 // ===== Boutons de la modal =====
 btnConfirmer.addEventListener("click", () => {
+    // Si la condition suivante est vraie
     if (idASupprimer !== null) {
         supprimer("transactions", idASupprimer);
     }
@@ -315,8 +333,10 @@ filtreCible.addEventListener("change", () => {
 document.querySelectorAll("th[data-colonne]").forEach((th) => {
     th.addEventListener("click", () => {
         // TODO 3 : changer la colonne ou inverser le sens
+        // Si la condition suivante est vraie
         if (th.dataset.colonne === colonneTri) {
             sensTri = -sensTri;
+        // Sinon : si la condition precedente est fausse
         } else {
             colonneTri = th.dataset.colonne;
             sensTri = 1;
@@ -344,7 +364,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
-/** Exporte la liste filtrée des transactions dans un fichier CSV. */
+/** Fonction 10 — Exporte la liste filtrée des transactions dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 

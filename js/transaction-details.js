@@ -2,10 +2,12 @@ const params = new URLSearchParams(window.location.search);
 const id = Number(params.get("id"));
 const transaction = lire("transactions").find((item) => item.id === id);
 
+// Si la condition suivante est vraie
 if (!transaction) {
     window.location.href = "transactions.html";
+// Sinon : si la condition precedente est fausse
 } else {
-    /** Affiche les informations détaillées de la transaction sélectionnée. */
+    /** Fonction 1 — Affiche les informations détaillées de la transaction sélectionnée. */
     function afficherTransaction() {
         document.querySelector("#detClient").textContent = transaction.client;
         document.querySelector("#detConversion").textContent = `${transaction.source} ${t("vers")} ${transaction.cible}`;

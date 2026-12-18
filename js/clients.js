@@ -28,7 +28,7 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
-/** Affiche une notification de succès liée à une opération sur les clients. */
+/** Fonction 1 — Affiche une notification de succès liée à une opération sur les clients. */
 function afficherNotificationClient(cle) {
     messageClient.dataset.i18n = cle;
     messageClient.textContent = t(cle);
@@ -38,7 +38,7 @@ function afficherNotificationClient(cle) {
 }
 
 // ===== Démarrage =====
-/** Initialise les données puis affiche la première liste des clients. */
+/** Fonction 2 — Initialise les données puis affiche la première liste des clients. */
 async function demarrer() {
     await initialiserDonnees();
     afficherclients();
@@ -50,7 +50,7 @@ const filtreVille = document.querySelector("#filtreVille");
 let colonneTri = "nom"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
-/** Recherche, filtre et trie les clients selon les contrôles de la page. */
+/** Fonction 3 — Recherche, filtre et trie les clients selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("clients");
 
@@ -64,19 +64,25 @@ function obtenirListe() {
 
     const principales = ["CASABLANCA", "RABAT", "MARRAKECH"];
 
+    // Si la condition suivante est vraie
     if (filtreVille.value === "principales") {
         liste = liste.filter((client) => principales.includes(client.ville.toUpperCase()));
+    // Sinon : si la condition precedente est fausse
+    // Si la condition du else-if suivante est vraie
     } else if (filtreVille.value === "autres") {
         liste = liste.filter((client) => !principales.includes(client.ville.toUpperCase()));
     }
 
     // TODO : filtre par opérateur (début du numéro)
+    // Si la condition suivante est vraie
     if (filtreOperateur.value !== "tous") {
         liste = liste.filter((client) => client.tele.startsWith(filtreOperateur.value));
     }
 
     liste.sort((a, b) => {
+        // Si la condition suivante est vraie
         if (a[colonneTri] < b[colonneTri]) return -1 * sensTri;
+        // Si la condition suivante est vraie
         if (a[colonneTri] > b[colonneTri]) return 1 * sensTri;
         return 0;
     });
@@ -85,7 +91,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
-/** Affiche la page courante des clients dans le tableau avec pagination. */
+/** Fonction 4 — Affiche la page courante des clients dans le tableau avec pagination. */
 function afficherclients() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -126,19 +132,22 @@ function afficherclients() {
 document.addEventListener("langueChangee", afficherclients);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
-/** Vérifie le téléphone, le nom et la ville du formulaire client. */
+/** Fonction 5 — Vérifie le téléphone, le nom et la ville du formulaire client. */
 function valider() {
     const nom = inputNom.value.trim();
     const tele = inputTele.value.trim();
     const ville = inputVille.value.trim();
 
+    // Si la condition suivante est vraie
     if (!/^\d{10}$/.test(tele)) return t("err_telephone");
+    // Si la condition suivante est vraie
     if (nom === "") return t("err_nom");
+    // Si la condition suivante est vraie
     if (ville === "") return t("err_ville");
     return "";
 }
 
-/** Remet le formulaire client en mode ajout et efface ses messages. */
+/** Fonction 6 — Remet le formulaire client en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formclient.reset();
     inputId.value = "";
@@ -160,6 +169,7 @@ formclient.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const erreur = valider();
+    // Si la condition suivante est vraie
     if (erreur !== "") {
         messageClient.hidden = true;
         messageForm.textContent = erreur;
@@ -172,9 +182,11 @@ formclient.addEventListener("submit", (e) => {
         ville: inputVille.value.trim(),
     };
 
+    // Si la condition suivante est vraie
     if (inputId.value === "") {
         ajouter("clients", donnees);
         afficherNotificationClient("msg_client_ajoute");
+    // Sinon : si la condition precedente est fausse
     } else {
         modifier("clients", Number(inputId.value), donnees);
         afficherNotificationClient("msg_client_mis_a_jour");
@@ -195,8 +207,10 @@ btnAnnuler.addEventListener("click", () => {
 corpsTableau.addEventListener("click", (e) => {
     const id = Number(e.target.dataset.id);
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-modifier")) {
         const client = lire("clients").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!client) return;
 
         inputNom.value = client.nom;
@@ -210,8 +224,10 @@ corpsTableau.addEventListener("click", (e) => {
         messageClient.hidden = true;
     }
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-supprimer")) {
         const client = lire("clients").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!client) return;
 
         idASupprimer = id;
@@ -222,6 +238,7 @@ corpsTableau.addEventListener("click", (e) => {
 
 // ===== Boutons de la modal =====
 btnConfirmer.addEventListener("click", () => {
+    // Si la condition suivante est vraie
     if (idASupprimer !== null) {
         supprimer("clients", idASupprimer);
     }
@@ -254,8 +271,10 @@ filtreOperateur.addEventListener("change", () => {
 document.querySelectorAll("th[data-colonne]").forEach((th) => {
     th.addEventListener("click", () => {
         // TODO 3 : changer la colonne ou inverser le sens
+        // Si la condition suivante est vraie
         if (th.dataset.colonne === colonneTri) {
             sensTri = -sensTri;
+        // Sinon : si la condition precedente est fausse
         } else {
             colonneTri = th.dataset.colonne;
             sensTri = 1;
@@ -283,7 +302,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
-/** Exporte la liste filtrée des clients dans un fichier CSV. */
+/** Fonction 7 — Exporte la liste filtrée des clients dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 

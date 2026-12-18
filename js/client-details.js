@@ -2,10 +2,12 @@ const params = new URLSearchParams(window.location.search);
 const id = Number(params.get("id"));
 const client = lire("clients").find((item) => item.id === id);
 
+// Si la condition suivante est vraie
 if (!client) {
     window.location.href = "clients.html";
+// Sinon : si la condition precedente est fausse
 } else {
-    /** Affiche les informations détaillées du client sélectionné. */
+    /** Fonction 1 — Affiche les informations détaillées du client sélectionné. */
     function afficherClient() {
         document.querySelector("#detnom").textContent = client.nom;
         document.querySelector("#dettele").textContent = client.tele;

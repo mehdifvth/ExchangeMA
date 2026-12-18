@@ -2,10 +2,12 @@ const params = new URLSearchParams(window.location.search);
 const id = Number(params.get("id"));
 const devise = lire("devises").find((item) => item.id === id);
 
+// Si la condition suivante est vraie
 if (!devise) {
     window.location.href = "devises.html";
+// Sinon : si la condition precedente est fausse
 } else {
-    /** Affiche les informations détaillées de la devise sélectionnée. */
+    /** Fonction 1 — Affiche les informations détaillées de la devise sélectionnée. */
     function afficherDevise() {
         document.querySelector("#detCode").textContent = devise.code;
         document.querySelector("#detNom").textContent = devise.nom;

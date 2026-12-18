@@ -29,7 +29,7 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
-/** Affiche une notification de succès liée à une opération sur les employés. */
+/** Fonction 1 — Affiche une notification de succès liée à une opération sur les employés. */
 function afficherNotificationEmploye(cle) {
     messageEmploye.dataset.i18n = cle;
     messageEmploye.textContent = t(cle);
@@ -39,7 +39,7 @@ function afficherNotificationEmploye(cle) {
 }
 
 // ===== Démarrage =====
-/** Initialise les données, remplit les agences puis affiche les employés. */
+/** Fonction 2 — Initialise les données, remplit les agences puis affiche les employés. */
 async function demarrer() {
     await initialiserDonnees();
     remplirAgences();
@@ -51,7 +51,7 @@ const inputRecherche = document.querySelector("#recherche");
 let colonneTri = "nom"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
-/** Recherche, filtre et trie les employés selon les contrôles de la page. */
+/** Fonction 3 — Recherche, filtre et trie les employés selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("employes");
 
@@ -62,16 +62,20 @@ function obtenirListe() {
             employe.poste.toLowerCase().includes(texte);
     });
 
+    // Si la condition suivante est vraie
     if (filtreposte.value !== "tous") {
         liste = liste.filter((employe) => employe.poste === filtreposte.value);
     }
 
+    // Si la condition suivante est vraie
     if (filtreAgence.value !== "tous") {
         liste = liste.filter((employe) => employe.agence === filtreAgence.value);
     }
 
     liste.sort((a, b) => {
+        // Si la condition suivante est vraie
         if (a[colonneTri] < b[colonneTri]) return -1 * sensTri;
+        // Si la condition suivante est vraie
         if (a[colonneTri] > b[colonneTri]) return 1 * sensTri;
         return 0;
     });
@@ -80,7 +84,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
-/** Affiche la page courante des employés dans le tableau avec pagination. */
+/** Fonction 4 — Affiche la page courante des employés dans le tableau avec pagination. */
 function afficheremployes() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -126,15 +130,16 @@ function afficheremployes() {
 document.addEventListener("langueChangee", afficheremployes);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
-/** Vérifie que le nom de l'employé est renseigné. */
+/** Fonction 5 — Vérifie que le nom de l'employé est renseigné. */
 function valider() {
     const nom = inputNom.value.trim();
 
+    // Si la condition suivante est vraie
     if (nom === "") return t("err_nom");
     return "";
 }
 
-/** Remet le formulaire employé en mode ajout et efface ses messages. */
+/** Fonction 6 — Remet le formulaire employé en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formemploye.reset();
     inputId.value = "";
@@ -151,7 +156,7 @@ function reinitialiserFormulaire() {
     });
 });
 
-/** Remplit les listes d'agences du formulaire et du filtre employé. */
+/** Fonction 7 — Remplit les listes d'agences du formulaire et du filtre employé. */
 function remplirAgences() {
     const agences = lire("agences");
 
@@ -175,6 +180,7 @@ formemploye.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const erreur = valider();
+    // Si la condition suivante est vraie
     if (erreur !== "") {
         messageEmploye.hidden = true;
         messageForm.textContent = erreur;
@@ -187,9 +193,11 @@ formemploye.addEventListener("submit", (e) => {
         agence: inputagence.value.trim(),
     };
 
+    // Si la condition suivante est vraie
     if (inputId.value === "") {
         ajouter("employes", donnees);
         afficherNotificationEmploye("msg_employe_ajoute");
+    // Sinon : si la condition precedente est fausse
     } else {
         modifier("employes", Number(inputId.value), donnees);
         afficherNotificationEmploye("msg_employe_mis_a_jour");
@@ -210,8 +218,10 @@ btnAnnuler.addEventListener("click", () => {
 corpsTableau.addEventListener("click", (e) => {
     const id = Number(e.target.dataset.id);
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-modifier")) {
         const employe = lire("employes").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!employe) return;
 
         inputNom.value = employe.nom;
@@ -225,8 +235,10 @@ corpsTableau.addEventListener("click", (e) => {
         messageEmploye.hidden = true;
     }
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-supprimer")) {
         const employe = lire("employes").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!employe) return;
 
         idASupprimer = id;
@@ -237,6 +249,7 @@ corpsTableau.addEventListener("click", (e) => {
 
 // ===== Boutons de la modal =====
 btnConfirmer.addEventListener("click", () => {
+    // Si la condition suivante est vraie
     if (idASupprimer !== null) {
         supprimer("employes", idASupprimer);
     }
@@ -270,8 +283,10 @@ filtreAgence.addEventListener("change", () => {
 document.querySelectorAll("th[data-colonne]").forEach((th) => {
     th.addEventListener("click", () => {
         // TODO 3 : changer la colonne ou inverser le sens
+        // Si la condition suivante est vraie
         if (th.dataset.colonne === colonneTri) {
             sensTri = -sensTri;
+        // Sinon : si la condition precedente est fausse
         } else {
             colonneTri = th.dataset.colonne;
             sensTri = 1;
@@ -299,7 +314,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
-/** Exporte la liste filtrée des employés dans un fichier CSV. */
+/** Fonction 8 — Exporte la liste filtrée des employés dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 

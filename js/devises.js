@@ -25,7 +25,7 @@ let pageCourante = 1;
 let idASupprimer = null; // l'id en attente de confirmation
 
 // ===== Démarrage =====
-/** Initialise les données puis affiche la première liste des devises. */
+/** Fonction 1 — Initialise les données puis affiche la première liste des devises. */
 async function demarrer() {
     await initialiserDonnees();
     afficherDevises();
@@ -38,7 +38,7 @@ const filtreType = document.querySelector("#filtreType");
 let colonneTri = "code"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
-/** Recherche, filtre et trie les devises selon les contrôles de la page. */
+/** Fonction 2 — Recherche, filtre et trie les devises selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("devises");
 
@@ -52,24 +52,32 @@ function obtenirListe() {
     const filtreTaux = document.querySelector("#filtreTaux");
     const filtreType = document.querySelector("#filtreType");
 
-    // TODO A : filtre par taux
+    //  A : filtre par taux
+    // Si la condition suivante est vraie
     if (filtreTaux.value === "sup") {
         liste = liste.filter((devise) => devise.taux > 1);
+    // Sinon : si la condition precedente est fausse
+    // Si la condition du else-if suivante est vraie
     } else if (filtreTaux.value === "inf") {
         liste = liste.filter((devise) => devise.taux < 1);
     }
 
-    // TODO B : filtre par type
+    //  B : filtre par type
     const principales = ["MAD", "EUR", "USD"];
 
+    // Si la condition suivante est vraie
     if (filtreType.value === "principales") {
         liste = liste.filter((devise) => principales.includes(devise.code));
+    // Sinon : si la condition precedente est fausse
+    // Si la condition du else-if suivante est vraie
     } else if (filtreType.value === "autres") {
         liste = liste.filter((devise) => !principales.includes(devise.code));
     }
 
     liste.sort((a, b) => {
+        // Si la condition suivante est vraie
         if (a[colonneTri] < b[colonneTri]) return -1 * sensTri;
+        // Si la condition suivante est vraie
         if (a[colonneTri] > b[colonneTri]) return 1 * sensTri;
         return 0;
     });
@@ -78,7 +86,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
-/** Affiche la page courante des devises dans le tableau avec pagination. */
+/** Fonction 3 — Affiche la page courante des devises dans le tableau avec pagination. */
 function afficherDevises() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -119,19 +127,22 @@ function afficherDevises() {
 document.addEventListener("langueChangee", afficherDevises);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
-/** Vérifie le code, le nom et le taux positif du formulaire devise. */
+/** Fonction 4 — Vérifie le code, le nom et le taux positif du formulaire devise. */
 function valider() {
     const code = inputCode.value.trim();
     const nom = inputNom.value.trim();
     const taux = Number(inputTaux.value);
 
+    // Si la condition suivante est vraie
     if (code.length !== 3) return t("err_code_devise");
+    // Si la condition suivante est vraie
     if (nom === "") return t("err_nom");
+    // Si la condition suivante est vraie
     if (!Number.isFinite(taux) || taux <= 0) return t("err_taux");
     return "";
 }
 
-/** Remet le formulaire devise en mode ajout et efface ses messages. */
+/** Fonction 5 — Remet le formulaire devise en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formDevise.reset();
     inputId.value = "";
@@ -153,6 +164,7 @@ formDevise.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const erreur = valider();
+    // Si la condition suivante est vraie
     if (erreur !== "") {
         messageForm.textContent = erreur;
         return;
@@ -164,9 +176,11 @@ formDevise.addEventListener("submit", (e) => {
         taux: Number(inputTaux.value),
     };
 
+    // Si la condition suivante est vraie
     if (inputId.value === "") {
         ajouter("devises", donnees);
         afficherMessageTaux("msg_devise_ajoute", "succes");
+    // Sinon : si la condition precedente est fausse
     } else {
         modifier("devises", Number(inputId.value), donnees);
         afficherMessageTaux("msg_devise_mis_a_jour", "succes");
@@ -187,8 +201,10 @@ btnAnnuler.addEventListener("click", () => {
 corpsTableau.addEventListener("click", (e) => {
     const id = Number(e.target.dataset.id);
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-modifier")) {
         const devise = lire("devises").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!devise) return;
 
         inputCode.value = devise.code;
@@ -202,8 +218,10 @@ corpsTableau.addEventListener("click", (e) => {
         messageTaux.hidden = true;
     }
 
+    // Si la condition suivante est vraie
     if (e.target.classList.contains("btn-supprimer")) {
         const devise = lire("devises").find((item) => item.id === id);
+        // Si la condition suivante est vraie
         if (!devise) return;
 
         idASupprimer = id;
@@ -214,6 +232,7 @@ corpsTableau.addEventListener("click", (e) => {
 
 // ===== Boutons de la modal =====
 btnConfirmer.addEventListener("click", () => {
+    // Si la condition suivante est vraie
     if (idASupprimer !== null) {
         supprimer("devises", idASupprimer);
     }
@@ -247,8 +266,10 @@ filtreType.addEventListener("change", () => {
 document.querySelectorAll("th[data-colonne]").forEach((th) => {
     th.addEventListener("click", () => {
         // TODO 3 : changer la colonne ou inverser le sens
+        // Si la condition suivante est vraie
         if (th.dataset.colonne === colonneTri) {
             sensTri = -sensTri;
+        // Sinon : si la condition precedente est fausse
         } else {
             colonneTri = th.dataset.colonne;
             sensTri = 1;
@@ -278,7 +299,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
-/** Exporte la liste filtrée des devises dans un fichier CSV. */
+/** Fonction 6 — Exporte la liste filtrée des devises dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 
@@ -308,7 +329,7 @@ btnExport.addEventListener("click", exporterCSV);
 const btnTaux = document.querySelector("#btnTaux");
 const messageTaux = document.querySelector("#messageTaux");
 
-/** Affiche un message localisé sur l'état de mise à jour des taux. */
+/** Fonction 7 — Affiche un message localisé sur l'état de mise à jour des taux. */
 function afficherMessageTaux(cle, etat) {
     messageTaux.dataset.i18n = cle;
     messageTaux.textContent = t(cle);
@@ -318,12 +339,13 @@ function afficherMessageTaux(cle, etat) {
 }
 
 document.addEventListener("langueChangee", () => {
+    // Si la condition suivante est vraie
     if (!messageTaux.hidden && messageTaux.dataset.i18n) {
         messageTaux.textContent = t(messageTaux.dataset.i18n);
     }
 });
 
-/** Récupère les taux depuis l'API et met à jour les devises locales. */
+/** Fonction 8 — Récupère les taux depuis l'API et met à jour les devises locales. */
 async function actualiserTaux() {
     btnTaux.disabled = true;
     btnTaux.setAttribute("aria-busy", "true");
@@ -334,10 +356,12 @@ async function actualiserTaux() {
         const reponse = await fetch("https://open.er-api.com/v6/latest/MAD");
         const data = await reponse.json();
 
+        // Si la condition suivante est vraie
         if (data.result !== "success") throw new Error("Erreur API");
 
         // 2. Pour chaque devise de ta liste, on remplace le taux
         const devises = lire("devises").map((d) => {
+            // Si la condition suivante est vraie
             if (data.rates[d.code]) {
                 return { ...d, taux: data.rates[d.code] };
             }
