@@ -28,6 +28,19 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+function remplirFormulaire(client) {
+    inputNom.value = client.nom;
+    inputTele.value = client.tele;
+    inputVille.value = client.ville;
+    inputId.value = String(client.id);
+    btnForm.dataset.i18n = "btn_enregistrer";
+    btnForm.textContent = t("btn_enregistrer");
+    btnAnnuler.hidden = false;
+    messageForm.textContent = "";
+    messageClient.hidden = true;
+    formclient.scrollIntoView({ behavior: "smooth" });
+}
+
 /** Fonction 1 — Affiche une notification de succès liée à une opération sur les clients. */
 function afficherNotificationClient(cle) {
     messageClient.dataset.i18n = cle;
@@ -42,6 +55,14 @@ function afficherNotificationClient(cle) {
 async function demarrer() {
     await initialiserDonnees();
     afficherclients();
+
+    // Si l'adresse contient l'identifiant d'un client à modifier
+    const idAModifier = new URLSearchParams(window.location.search).get("modifier");
+    if (idAModifier) {
+        const client = lire("clients").find((item) => item.id === Number(idAModifier));
+        // Si un client correspond à cet identifiant
+        if (client) remplirFormulaire(client);
+    }
 }
 
 const inputRecherche = document.querySelector("#recherche");
@@ -212,16 +233,7 @@ corpsTableau.addEventListener("click", (e) => {
         const client = lire("clients").find((item) => item.id === id);
         // Si la condition suivante est vraie
         if (!client) return;
-
-        inputNom.value = client.nom;
-        inputTele.value = client.tele;
-        inputVille.value = client.ville;
-        inputId.value = String(client.id);
-        btnForm.dataset.i18n = "btn_enregistrer";
-        btnForm.textContent = t("btn_enregistrer");
-        btnAnnuler.hidden = false;
-        messageForm.textContent = "";
-        messageClient.hidden = true;
+        remplirFormulaire(client);
     }
 
     // Si la condition suivante est vraie

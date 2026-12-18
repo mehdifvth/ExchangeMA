@@ -29,6 +29,19 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+function remplirFormulaire(employe) {
+    inputNom.value = employe.nom;
+    inputposte.value = employe.poste;
+    inputagence.value = employe.agence;
+    inputId.value = String(employe.id);
+    btnForm.dataset.i18n = "btn_enregistrer";
+    btnForm.textContent = t("btn_enregistrer");
+    btnAnnuler.hidden = false;
+    messageForm.textContent = "";
+    messageEmploye.hidden = true;
+    formemploye.scrollIntoView({ behavior: "smooth" });
+}
+
 /** Fonction 1 — Affiche une notification de succès liée à une opération sur les employés. */
 function afficherNotificationEmploye(cle) {
     messageEmploye.dataset.i18n = cle;
@@ -44,6 +57,14 @@ async function demarrer() {
     await initialiserDonnees();
     remplirAgences();
     afficheremployes();
+
+    // Si l'adresse contient l'identifiant d'un employé à modifier
+    const idAModifier = new URLSearchParams(window.location.search).get("modifier");
+    if (idAModifier) {
+        const employe = lire("employes").find((item) => item.id === Number(idAModifier));
+        // Si un employé correspond à cet identifiant
+        if (employe) remplirFormulaire(employe);
+    }
 }
 
 const inputRecherche = document.querySelector("#recherche");
@@ -223,16 +244,7 @@ corpsTableau.addEventListener("click", (e) => {
         const employe = lire("employes").find((item) => item.id === id);
         // Si la condition suivante est vraie
         if (!employe) return;
-
-        inputNom.value = employe.nom;
-        inputposte.value = employe.poste;
-        inputagence.value = employe.agence;
-        inputId.value = String(employe.id);
-        btnForm.dataset.i18n = "btn_enregistrer";
-        btnForm.textContent = t("btn_enregistrer");
-        btnAnnuler.hidden = false;
-        messageForm.textContent = "";
-        messageEmploye.hidden = true;
+        remplirFormulaire(employe);
     }
 
     // Si la condition suivante est vraie

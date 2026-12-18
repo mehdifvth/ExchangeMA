@@ -41,3 +41,13 @@ function supprimer(cle, id) {
     const liste = lire(cle).filter((x) => x.id !== id);
     sauvegarder(cle, liste);
 }
+
+async function reinitialiserDonnees() {
+    const listes = ["devises", "clients", "agences", "employes", "transactions"];
+
+    // TODO : supprimer chaque liste du localStorage
+    listes.forEach((cle) => localStorage.removeItem(cle));
+
+    // On recharge data.json (initialiserDonnees remplit les clés qui n'existent plus)
+    await initialiserDonnees();
+}

@@ -17,6 +17,8 @@ if (!devise) {
     afficherDevise();
     document.addEventListener("langueChangee", afficherDevise);
 
+    document.querySelector("#btnModifier").href = `devises.html?modifier=${id}`;
+
     document.querySelector("#btnPdf").addEventListener("click", () => {
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF();
@@ -28,5 +30,22 @@ if (!devise) {
         pdf.text(`${t("champ_nom")} : ${devise.nom}`, 20, 50);
         pdf.text(`${t("champ_taux_mad")} : ${devise.taux}`, 20, 60);
         pdf.save(`devise-${devise.code}.pdf`);
+    });
+
+    const modal = document.querySelector("#modal");
+    const modalTexte = document.querySelector("#modalTexte");
+
+    document.querySelector("#btnSupprimer").addEventListener("click", () => {
+        modalTexte.textContent = `${t("confirm_suppr")} ${devise.code} ?`;
+        modal.hidden = false;
+    });
+
+    document.querySelector("#btnConfirmer").addEventListener("click", () => {
+        supprimer("devises", id);
+        window.location.href = "devises.html?supprime=1";
+    });
+
+    document.querySelector("#btnNon").addEventListener("click", () => {
+        modal.hidden = true;
     });
 }

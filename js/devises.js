@@ -24,11 +24,32 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+function remplirFormulaire(devise) {
+    inputCode.value = devise.code;
+    inputNom.value = devise.nom;
+    inputTaux.value = devise.taux;
+    inputId.value = String(devise.id);
+    btnForm.dataset.i18n = "btn_enregistrer";
+    btnForm.textContent = t("btn_enregistrer");
+    btnAnnuler.hidden = false;
+    messageForm.textContent = "";
+    messageTaux.hidden = true;
+    formDevise.scrollIntoView({ behavior: "smooth" });
+}
+
 // ===== Démarrage =====
 /** Fonction 1 — Initialise les données puis affiche la première liste des devises. */
 async function demarrer() {
     await initialiserDonnees();
     afficherDevises();
+
+    // Si l'adresse contient l'identifiant d'une devise à modifier
+    const idAModifier = new URLSearchParams(window.location.search).get("modifier");
+    if (idAModifier) {
+        const devise = lire("devises").find((item) => item.id === Number(idAModifier));
+        // Si une devise correspond à cet identifiant
+        if (devise) remplirFormulaire(devise);
+    }
 }
 
 const inputRecherche = document.querySelector("#recherche");
@@ -206,16 +227,7 @@ corpsTableau.addEventListener("click", (e) => {
         const devise = lire("devises").find((item) => item.id === id);
         // Si la condition suivante est vraie
         if (!devise) return;
-
-        inputCode.value = devise.code;
-        inputNom.value = devise.nom;
-        inputTaux.value = devise.taux;
-        inputId.value = String(devise.id);
-        btnForm.dataset.i18n = "btn_enregistrer";
-        btnForm.textContent = t("btn_enregistrer");
-        btnAnnuler.hidden = false;
-        messageForm.textContent = "";
-        messageTaux.hidden = true;
+        remplirFormulaire(devise);
     }
 
     // Si la condition suivante est vraie

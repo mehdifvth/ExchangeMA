@@ -26,12 +26,22 @@
       <aside class="sidebar">
         <nav>
           <ul>
-            <li><a href="dashboard.html" class="actif" data-i18n="menu_dashboard">Dashboard</a></li>
+            <li>
+              <a href="dashboard.html" class="actif" data-i18n="menu_dashboard"
+                >Dashboard</a
+              >
+            </li>
             <li><a href="devises.html" data-i18n="menu_devises">Devises</a></li>
             <li><a href="clients.html" data-i18n="menu_clients">Clients</a></li>
-            <li><a href="transactions.html" data-i18n="menu_transactions">Transactions</a></li>
+            <li>
+              <a href="transactions.html" data-i18n="menu_transactions"
+                >Transactions</a
+              >
+            </li>
             <li><a href="agences.html" data-i18n="menu_agences">Agences</a></li>
-            <li><a href="employes.html" data-i18n="menu_employes">Employés</a></li>
+            <li>
+              <a href="employes.html" data-i18n="menu_employes">Employés</a>
+            </li>
           </ul>
         </nav>
       </aside>
@@ -41,19 +51,33 @@
 
         <div class="outils">
           <select id="filtrePeriode">
-            <option value="tous" data-i18n="periode_tous">Toute la période</option>
+            <option value="tous" data-i18n="periode_tous">
+              Toute la période
+            </option>
             <option value="jour" data-i18n="periode_jour">Aujourd'hui</option>
-            <option value="semaine" data-i18n="periode_semaine">7 derniers jours</option>
-            <option value="mois" data-i18n="periode_mois">30 derniers jours</option>
-            <option value="annee" data-i18n="periode_annee">12 derniers mois</option>
+            <option value="semaine" data-i18n="periode_semaine">
+              7 derniers jours
+            </option>
+            <option value="mois" data-i18n="periode_mois">
+              30 derniers jours
+            </option>
+            <option value="annee" data-i18n="periode_annee">
+              12 derniers mois
+            </option>
           </select>
 
           <select id="filtreDevise">
-            <option value="tous" data-i18n="filtre_devise_tous">Toutes les devises</option>
+            <option value="tous" data-i18n="filtre_devise_tous">
+              Toutes les devises
+            </option>
             <option value="MAD">MAD</option>
             <option value="EUR">EUR</option>
             <option value="USD">USD</option>
           </select>
+
+          <button type="button" id="btnReset" data-i18n="btn_reset">
+            Réinitialiser les données
+          </button>
         </div>
 
         <div class="cartes">
@@ -77,12 +101,17 @@
             <h3 data-i18n="kpi_transactions">Transactions</h3>
             <p id="kpiTransactions">0</p>
           </div>
-          <div class="carte"><h3 data-i18n="kpi_volume">Volume total (MAD)</h3><p id="kpiVolume">0</p></div>
+          <div class="carte">
+            <h3 data-i18n="kpi_volume">Volume total (MAD)</h3>
+            <p id="kpiVolume">0</p>
+          </div>
         </div>
 
         <div class="graphiques">
           <div class="graphique">
-            <h3 data-i18n="graph_transactions_source">Transactions par devise source</h3>
+            <h3 data-i18n="graph_transactions_source">
+              Transactions par devise source
+            </h3>
             <canvas id="graphPie"></canvas>
           </div>
           <div class="graphique">

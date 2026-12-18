@@ -130,6 +130,14 @@ async function chargerDashboard() {
     afficherDashboard();
 }
 
+document.querySelector("#btnReset").addEventListener("click", async () => {
+    // On demande confirmation, puisque l'action efface les données
+    if (!confirm(t("confirm_reset"))) return;
+
+    await reinitialiserDonnees();
+    afficherDashboard();
+});
+
 filtrePeriode.addEventListener("change", afficherDashboard);
 filtreDevise.addEventListener("change", afficherDashboard);
 document.addEventListener("langueChangee", afficherDashboard);

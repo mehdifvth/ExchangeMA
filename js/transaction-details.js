@@ -19,6 +19,8 @@ if (!transaction) {
     afficherTransaction();
     document.addEventListener("langueChangee", afficherTransaction);
 
+    document.querySelector("#btnModifier").href = `transactions.html?modifier=${id}`;
+
     document.querySelector("#btnPdf").addEventListener("click", () => {
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF();
@@ -34,5 +36,22 @@ if (!transaction) {
         pdf.text(`${t("champ_date")} : ${transaction.date}`, 20, 80);
 
         pdf.save(`transaction-${transaction.id}.pdf`);
+    });
+
+    const modal = document.querySelector("#modal");
+    const modalTexte = document.querySelector("#modalTexte");
+
+    document.querySelector("#btnSupprimer").addEventListener("click", () => {
+        modalTexte.textContent = `${t("confirm_suppr")} ${transaction.client} ?`;
+        modal.hidden = false;
+    });
+
+    document.querySelector("#btnConfirmer").addEventListener("click", () => {
+        supprimer("transactions", id);
+        window.location.href = "transactions.html?supprime=1";
+    });
+
+    document.querySelector("#btnNon").addEventListener("click", () => {
+        modal.hidden = true;
     });
 }

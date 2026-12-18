@@ -18,6 +18,8 @@ const traductions = {
         btn_export: "Exporter en CSV",
         btn_confirmer: "Oui, supprimer",
         btn_non: "Non",
+        btn_retour: "Retour",
+        btn_pdf: "Exporter en PDF",
         titre_clients: "Clients",
         champ_nom: "Nom",
         champ_tele: "Téléphone",
@@ -166,6 +168,8 @@ const traductions = {
         maj_en_cours: "Mise à jour des taux...",
         maj_ok: "Taux mis à jour",
         maj_erreur: "Impossible de récupérer les taux (vérifie ta connexion)",
+        btn_reset: "Réinitialiser les données",
+        confirm_reset: "Toutes les données seront remplacées par les données de départ. Continuer ?"
     },
     en: {
         // ===== dans en: { ... } =====
@@ -186,6 +190,8 @@ const traductions = {
         btn_export: "Export CSV",
         btn_confirmer: "Yes, delete",
         btn_non: "No",
+        btn_retour: "Back",
+        btn_pdf: "Export PDF",
         titre_clients: "Clients",
         champ_nom: "Name",
         champ_tele: "Phone",
@@ -334,6 +340,8 @@ const traductions = {
         maj_en_cours: "Updating rates...",
         maj_ok: "Rates updated",
         maj_erreur: "Could not fetch rates (check your connection)",
+        btn_reset: "Reset data",
+        confirm_reset: "All data will be replaced by the initial data. Continue?"
     },
     ar: {
         // ===== dans ar: { ... } =====
@@ -354,6 +362,8 @@ const traductions = {
         btn_export: "تصدير CSV",
         btn_confirmer: "نعم، احذف",
         btn_non: "لا",
+        btn_retour: "رجوع",
+        btn_pdf: "تصدير PDF",
         titre_clients: "العملاء",
         champ_nom: "الاسم",
         champ_tele: "الهاتف",
@@ -502,6 +512,8 @@ const traductions = {
         maj_en_cours: "جارٍ تحديث الأسعار...",
         maj_ok: "تم تحديث الأسعار",
         maj_erreur: "تعذر جلب الأسعار (تحقق من الاتصال)",
+        btn_reset: "إعادة تعيين البيانات",
+        confirm_reset: "سيتم استبدال جميع البيانات بالبيانات الأولية. هل تريد المتابعة؟",
     }
 };
 

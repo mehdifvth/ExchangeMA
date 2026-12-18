@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="page_details_client">ExchangeMA - Détails du client</title>
+    <title data-i18n="page_details_client">
+      ExchangeMA - Détails du client
+    </title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -26,12 +28,24 @@
       <aside class="sidebar">
         <nav>
           <ul>
-            <li><a href="dashboard.html" data-i18n="menu_dashboard">Dashboard</a></li>
+            <li>
+              <a href="dashboard.html" data-i18n="menu_dashboard">Dashboard</a>
+            </li>
             <li><a href="devises.html" data-i18n="menu_devises">Devises</a></li>
-            <li><a href="clients.html" class="actif" data-i18n="menu_clients">Clients</a></li>
-            <li><a href="transactions.html" data-i18n="menu_transactions">Transactions</a></li>
+            <li>
+              <a href="clients.html" class="actif" data-i18n="menu_clients"
+                >Clients</a
+              >
+            </li>
+            <li>
+              <a href="transactions.html" data-i18n="menu_transactions"
+                >Transactions</a
+              >
+            </li>
             <li><a href="agences.html" data-i18n="menu_agences">Agences</a></li>
-            <li><a href="employes.html" data-i18n="menu_employes">Employés</a></li>
+            <li>
+              <a href="employes.html" data-i18n="menu_employes">Employés</a>
+            </li>
           </ul>
         </nav>
       </aside>
@@ -40,14 +54,47 @@
         <h2 data-i18n="titre_details_client">Détails du client</h2>
 
         <div class="fiche">
-          <p><strong data-i18n="champ_nom">Nom</strong> : <span id="detnom"></span></p>
-          <p><strong data-i18n="champ_tele">Téléphone</strong> : <span id="dettele"></span></p>
-          <p><strong data-i18n="champ_ville">Ville</strong> : <span id="detville"></span></p>
+          <p>
+            <strong data-i18n="champ_nom">Nom</strong> :
+            <span id="detnom"></span>
+          </p>
+          <p>
+            <strong data-i18n="champ_tele">Téléphone</strong> :
+            <span id="dettele"></span>
+          </p>
+          <p>
+            <strong data-i18n="champ_ville">Ville</strong> :
+            <span id="detville"></span>
+          </p>
         </div>
 
-        <a href="clients.html" class="btn-voir" data-i18n="retour">Retour</a>
-        <button type="button" id="btnPdf" data-i18n="export_pdf">Exporter en PDF</button>
+        <a href="clients.html" class="btn-voir" data-i18n="btn_retour"
+          >Retour</a
+        >
+        <a id="btnModifier" class="btn-voir" href="#" data-i18n="btn_modifier"
+          >Modifier</a
+        >
+        <button
+          type="button"
+          id="btnSupprimer"
+          class="btn-supprimer"
+          data-i18n="btn_supprimer"
+        >
+          Supprimer
+        </button>
+        <button type="button" id="btnPdf" data-i18n="btn_pdf">
+          Exporter en PDF
+        </button>
       </main>
+    </div>
+    <div id="modal" class="modal" hidden>
+      <div class="modal-contenu">
+        <p id="modalTexte"></p>
+        <button type="button" id="btnConfirmer" data-i18n="btn_confirmer">
+          Oui, supprimer
+        </button>
+        <button type="button" id="btnNon" data-i18n="btn_non">Non</button>
+      </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>

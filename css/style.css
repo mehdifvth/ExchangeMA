@@ -598,17 +598,93 @@ td button,
 
 /* Fiche de détails */
 .fiche {
-  max-width: 440px;
-  padding: 20px;
-  margin-bottom: 16px;
+  max-width: 680px;
+  padding: 8px 24px;
+  margin: 20px 0 24px;
   background: var(--carte);
   border: 1px solid var(--bordure);
+  border-top: 4px solid var(--primaire);
   border-radius: var(--rayon);
   box-shadow: var(--ombre);
 }
 
 .fiche p {
-  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  margin: 0;
+  padding: 12px 4px;
+}
+
+.fiche p + p {
+  border-top: 1px solid var(--bordure);
+}
+
+.fiche strong {
+  flex: 0 0 36%;
+  color: var(--texte-doux);
+  font-size: 14px;
+}
+
+.fiche span {
+  min-width: 0;
+  color: var(--texte);
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.layout main > .fiche ~ .btn-voir,
+.layout main > .fiche ~ button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 16px;
+  margin: 0 0 8px;
+  margin-inline-end: 8px;
+  font-size: 14px;
+  border-radius: 9px;
+  vertical-align: middle;
+}
+
+.layout main > .fiche ~ a[data-i18n="btn_retour"] {
+  color: var(--texte);
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  box-shadow: none;
+}
+
+.layout main > .fiche ~ a[data-i18n="btn_retour"]:hover {
+  color: var(--primaire);
+  background: var(--fond);
+  border-color: var(--primaire);
+}
+
+.layout main > .fiche ~ #btnModifier {
+  color: #fff;
+  background: var(--primaire);
+  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.18);
+}
+
+.layout main > .fiche ~ #btnModifier:hover {
+  color: #fff;
+  background: var(--primaire-fonce);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+}
+
+.layout main > .fiche ~ #btnPdf {
+  color: var(--primaire);
+  background: transparent;
+  border: 1px solid var(--primaire);
+  box-shadow: none;
+}
+
+.layout main > .fiche ~ #btnPdf:hover {
+  color: #fff;
+  background: var(--primaire);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
 }
 
 /* ===== 8. Dashboard : cartes et graphiques ===== */
@@ -777,6 +853,19 @@ td button,
   .formulaire,
   .fiche {
     padding: 16px;
+  }
+
+  .fiche p {
+    min-height: 48px;
+    padding: 10px 0;
+  }
+
+  .fiche strong {
+    flex-basis: 40%;
+  }
+
+  .fiche span {
+    font-size: 15px;
   }
 
   .graphiques {

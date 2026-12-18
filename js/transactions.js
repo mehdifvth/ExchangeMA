@@ -31,6 +31,21 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+function remplirFormulaire(transaction) {
+    inputClient.value = transaction.client;
+    selectSource.value = transaction.source;
+    selectCible.value = transaction.cible;
+    inputMontant.value = String(transaction.montant);
+    inputDate.value = transaction.date;
+    inputId.value = String(transaction.id);
+    btnForm.dataset.i18n = "btn_enregistrer";
+    btnForm.textContent = t("btn_enregistrer");
+    btnAnnuler.hidden = false;
+    messageForm.textContent = "";
+    messageTransaction.hidden = true;
+    formtransaction.scrollIntoView({ behavior: "smooth" });
+}
+
 /** Fonction 1 — Affiche une notification localisée après une opération sur une transaction. */
 function afficherNotificationTransaction(cle, etat) {
     messageTransaction.dataset.i18n = cle;
@@ -83,6 +98,14 @@ async function demarrer() {
     remplirClients();
     remplirDevises();
     affichertransactions();
+
+    // Si l'adresse contient l'identifiant d'une transaction à modifier
+    const idAModifier = new URLSearchParams(window.location.search).get("modifier");
+    if (idAModifier) {
+        const transaction = lire("transactions").find((item) => item.id === Number(idAModifier));
+        // Si une transaction correspond à cet identifiant
+        if (transaction) remplirFormulaire(transaction);
+    }
 }
 
 const inputRecherche = document.querySelector("#recherche");
@@ -271,18 +294,7 @@ corpsTableau.addEventListener("click", (e) => {
         const transaction = lire("transactions").find((item) => item.id === id);
         // Si la condition suivante est vraie
         if (!transaction) return;
-
-        inputClient.value = transaction.client;
-        selectSource.value = transaction.source;
-        selectCible.value = transaction.cible;
-        inputMontant.value = String(transaction.montant);
-        inputDate.value = transaction.date;
-        inputId.value = String(transaction.id);
-        btnForm.dataset.i18n = "btn_enregistrer";
-        btnForm.textContent = t("btn_enregistrer");
-        btnAnnuler.hidden = false;
-        messageForm.textContent = "";
-        messageTransaction.hidden = true;
+        remplirFormulaire(transaction);
     }
 
     // Si la condition suivante est vraie

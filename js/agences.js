@@ -29,6 +29,19 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+function remplirFormulaire(agence) {
+    inputNom.value = agence.nom;
+    inputville.value = agence.ville;
+    inputstatut.value = agence.statut;
+    inputId.value = String(agence.id);
+    btnForm.dataset.i18n = "btn_enregistrer";
+    btnForm.textContent = t("btn_enregistrer");
+    btnAnnuler.hidden = false;
+    messageForm.textContent = "";
+    messageAgence.hidden = true;
+    formagence.scrollIntoView({ behavior: "smooth" });
+}
+
 /** Fonction 1 — Affiche une notification de succès liée à une opération sur les agences. */
 function afficherNotificationAgence(cle) {
     messageAgence.dataset.i18n = cle;
@@ -43,6 +56,14 @@ function afficherNotificationAgence(cle) {
 async function demarrer() {
     await initialiserDonnees();
     afficheragences();
+
+    // Si l'adresse contient l'identifiant d'une agence à modifier
+    const idAModifier = new URLSearchParams(window.location.search).get("modifier");
+    if (idAModifier) {
+        const agence = lire("agences").find((item) => item.id === Number(idAModifier));
+        // Si une agence correspond à cet identifiant
+        if (agence) remplirFormulaire(agence);
+    }
 }
 
 const inputRecherche = document.querySelector("#recherche");
@@ -203,16 +224,7 @@ corpsTableau.addEventListener("click", (e) => {
         const agence = lire("agences").find((item) => item.id === id);
         // Si aucune agence ne correspond à cet identifiant
         if (!agence) return;
-
-        inputNom.value = agence.nom;
-        inputville.value = agence.ville;
-        inputstatut.value = agence.statut;
-        inputId.value = String(agence.id);
-        btnForm.dataset.i18n = "btn_enregistrer";
-        btnForm.textContent = t("btn_enregistrer");
-        btnAnnuler.hidden = false;
-        messageForm.textContent = "";
-        messageAgence.hidden = true;
+        remplirFormulaire(agence);
     }
 
     // Si le bouton Supprimer a été cliqué

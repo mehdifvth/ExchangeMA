@@ -30,3 +30,25 @@ if (!client) {
         pdf.save(`client-${client.nom}.pdf`);
     });
 }
+
+const modal = document.querySelector("#modal");
+const modalTexte = document.querySelector("#modalTexte");
+
+// Modifier : on envoie l'id vers la liste, qui ouvrira le formulaire rempli
+document.querySelector("#btnModifier").href = `clients.html?modifier=${id}`;
+
+// Supprimer : on ouvre la fenêtre de confirmation
+document.querySelector("#btnSupprimer").addEventListener("click", () => {
+    modalTexte.textContent = `${t("confirm_suppr")} ${client.nom} ?`;
+    modal.hidden = false;
+});
+
+document.querySelector("#btnConfirmer").addEventListener("click", () => {
+    // TODO : supprimer puis retourner à la liste
+    supprimer("clients", id);
+    window.location.href = "clients.html?supprime=1";
+});
+
+document.querySelector("#btnNon").addEventListener("click", () => {
+    modal.hidden = true;
+});

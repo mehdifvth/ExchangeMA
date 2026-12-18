@@ -23,6 +23,8 @@ if (!employe) {
     afficherEmploye();
     document.addEventListener("langueChangee", afficherEmploye);
 
+    document.querySelector("#btnModifier").href = `employes.html?modifier=${id}`;
+
     document.querySelector("#btnPdf").addEventListener("click", () => {
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF();
@@ -34,5 +36,22 @@ if (!employe) {
         pdf.text(`${t("champ_poste")} : ${t(postes[employe.poste] || employe.poste)}`, 20, 50);
         pdf.text(`${t("champ_agence")} : ${employe.agence}`, 20, 60);
         pdf.save(`employe-${employe.nom}.pdf`);
+    });
+
+    const modal = document.querySelector("#modal");
+    const modalTexte = document.querySelector("#modalTexte");
+
+    document.querySelector("#btnSupprimer").addEventListener("click", () => {
+        modalTexte.textContent = `${t("confirm_suppr")} ${employe.nom} ?`;
+        modal.hidden = false;
+    });
+
+    document.querySelector("#btnConfirmer").addEventListener("click", () => {
+        supprimer("employes", id);
+        window.location.href = "employes.html?supprime=1";
+    });
+
+    document.querySelector("#btnNon").addEventListener("click", () => {
+        modal.hidden = true;
     });
 }

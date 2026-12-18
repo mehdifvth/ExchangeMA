@@ -45,9 +45,19 @@
           <p><strong data-i18n="champ_agence">Agence</strong> : <span id="detagence"></span></p>
         </div>
 
-        <a href="employes.html" class="btn-voir" data-i18n="retour">Retour</a>
-        <button type="button" id="btnPdf" data-i18n="export_pdf">Exporter en PDF</button>
+        <a href="employes.html" class="btn-voir" data-i18n="btn_retour">Retour</a>
+        <a id="btnModifier" class="btn-voir" href="#" data-i18n="btn_modifier">Modifier</a>
+        <button type="button" id="btnSupprimer" class="btn-supprimer" data-i18n="btn_supprimer">Supprimer</button>
+        <button type="button" id="btnPdf" data-i18n="btn_pdf">Exporter en PDF</button>
       </main>
+    </div>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-contenu">
+        <p id="modalTexte"></p>
+        <button type="button" id="btnConfirmer" data-i18n="btn_confirmer">Oui, supprimer</button>
+        <button type="button" id="btnNon" data-i18n="btn_non">Non</button>
+      </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
