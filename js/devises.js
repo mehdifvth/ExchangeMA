@@ -25,6 +25,7 @@ let pageCourante = 1;
 let idASupprimer = null; // l'id en attente de confirmation
 
 // ===== Démarrage =====
+/** Initialise les données puis affiche la première liste des devises. */
 async function demarrer() {
     await initialiserDonnees();
     afficherDevises();
@@ -37,6 +38,7 @@ const filtreType = document.querySelector("#filtreType");
 let colonneTri = "code"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
+/** Recherche, filtre et trie les devises selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("devises");
 
@@ -76,6 +78,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
+/** Affiche la page courante des devises dans le tableau avec pagination. */
 function afficherDevises() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -116,6 +119,7 @@ function afficherDevises() {
 document.addEventListener("langueChangee", afficherDevises);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
+/** Vérifie le code, le nom et le taux positif du formulaire devise. */
 function valider() {
     const code = inputCode.value.trim();
     const nom = inputNom.value.trim();
@@ -127,6 +131,7 @@ function valider() {
     return "";
 }
 
+/** Remet le formulaire devise en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formDevise.reset();
     inputId.value = "";
@@ -273,6 +278,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
+/** Exporte la liste filtrée des devises dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 
@@ -302,6 +308,7 @@ btnExport.addEventListener("click", exporterCSV);
 const btnTaux = document.querySelector("#btnTaux");
 const messageTaux = document.querySelector("#messageTaux");
 
+/** Affiche un message localisé sur l'état de mise à jour des taux. */
 function afficherMessageTaux(cle, etat) {
     messageTaux.dataset.i18n = cle;
     messageTaux.textContent = t(cle);
@@ -316,6 +323,7 @@ document.addEventListener("langueChangee", () => {
     }
 });
 
+/** Récupère les taux depuis l'API et met à jour les devises locales. */
 async function actualiserTaux() {
     btnTaux.disabled = true;
     btnTaux.setAttribute("aria-busy", "true");

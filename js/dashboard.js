@@ -3,11 +3,13 @@ const filtreDevise = document.querySelector("#filtreDevise");
 const JOURS = { jour: 0, semaine: 7, mois: 30, annee: 365 };
 const graphiques = {};
 
+/** Crée ou remplace un graphique Chart.js dans un élément donné. */
 function dessiner(id, config) {
     if (graphiques[id]) graphiques[id].destroy();
     graphiques[id] = new Chart(document.querySelector("#" + id), config);
 }
 
+/** Retourne les transactions filtrées selon la période et la devise sélectionnées. */
 function obtenirTransactions() {
     let liste = lire("transactions");
 
@@ -25,6 +27,7 @@ function obtenirTransactions() {
     return liste;
 }
 
+/** Compte les occurrences d'une propriété et sépare les étiquettes des valeurs. */
 function compter(liste, champ) {
     const comptes = liste.reduce((resultat, element) => {
         const valeur = element[champ];
@@ -38,6 +41,7 @@ function compter(liste, champ) {
     };
 }
 
+/** Calcule le volume total des transactions converti dans une devise de référence. */
 function calculerVolume(transactions) {
     const devises = lire("devises");
 
@@ -47,6 +51,7 @@ function calculerVolume(transactions) {
     }, 0);
 }
 
+/** Met à jour les indicateurs clés et tous les graphiques du tableau de bord. */
 function afficherDashboard() {
     const transactions = obtenirTransactions();
 
@@ -114,6 +119,7 @@ function afficherDashboard() {
     });
 }
 
+/** Initialise les données, puis affiche le tableau de bord une première fois. */
 async function chargerDashboard() {
     await initialiserDonnees();
     afficherDashboard();

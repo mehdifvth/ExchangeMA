@@ -5,6 +5,7 @@ const agence = lire("agences").find((item) => item.id === id);
 if (!agence) {
     window.location.href = "agences.html";
 } else {
+    /** Affiche les informations détaillées de l'agence sélectionnée. */
     function afficherAgence() {
         document.querySelector("#detnom").textContent = agence.nom;
         document.querySelector("#detville").textContent = agence.ville;

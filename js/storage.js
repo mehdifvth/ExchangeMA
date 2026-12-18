@@ -1,12 +1,12 @@
-// Lire une liste (ex : "devises"), ou un tableau vide si elle n'existe pas
+/** Lit une liste localStorage par clé; retourne un tableau vide si elle n'existe pas. */
 const lire = (cle) => JSON.parse(localStorage.getItem(cle)) || [];
 
-// Sauvegarder une liste
+/** Convertit une liste en JSON et la sauvegarde dans localStorage. */
 const sauvegarder = (cle, liste) => {
     localStorage.setItem(cle, JSON.stringify(liste));
 };
 
-// Au premier lancement : charger data.json dans le localStorage
+/** Charge les données initiales depuis data/data.json au premier lancement. */
 async function initialiserDonnees() {
     try {
         const reponse = await fetch("data/data.json");
@@ -23,17 +23,19 @@ async function initialiserDonnees() {
     }
 }
 
-// Ajouter un élément avec un nouvel id
+/** Ajoute un élément à une liste et lui attribue un nouvel identifiant unique. */
 function ajouter(cle, element) {
     const liste = lire(cle);
     element.id = liste.length ? Math.max(...liste.map((x) => x.id)) + 1 : 1;
     liste.push(element);
     sauvegarder(cle, liste);
 }
+/** Recherche un élément par identifiant et remplace ses données existantes. */
 function modifier(cle, id, nouvellesDonnees) {
     const liste = lire(cle).map((x) => (x.id === id ? { ...x, ...nouvellesDonnees } : x));
     sauvegarder(cle, liste);
 }
+/** Supprime d'une liste tous les éléments correspondant à un identifiant. */
 function supprimer(cle, id) {
     const liste = lire(cle).filter((x) => x.id !== id);
     sauvegarder(cle, liste);

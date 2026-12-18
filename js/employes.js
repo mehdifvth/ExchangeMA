@@ -29,6 +29,7 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+/** Affiche une notification de succès liée à une opération sur les employés. */
 function afficherNotificationEmploye(cle) {
     messageEmploye.dataset.i18n = cle;
     messageEmploye.textContent = t(cle);
@@ -38,6 +39,7 @@ function afficherNotificationEmploye(cle) {
 }
 
 // ===== Démarrage =====
+/** Initialise les données, remplit les agences puis affiche les employés. */
 async function demarrer() {
     await initialiserDonnees();
     remplirAgences();
@@ -49,6 +51,7 @@ const inputRecherche = document.querySelector("#recherche");
 let colonneTri = "nom"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
+/** Recherche, filtre et trie les employés selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("employes");
 
@@ -77,6 +80,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
+/** Affiche la page courante des employés dans le tableau avec pagination. */
 function afficheremployes() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -122,6 +126,7 @@ function afficheremployes() {
 document.addEventListener("langueChangee", afficheremployes);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
+/** Vérifie que le nom de l'employé est renseigné. */
 function valider() {
     const nom = inputNom.value.trim();
 
@@ -129,6 +134,7 @@ function valider() {
     return "";
 }
 
+/** Remet le formulaire employé en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formemploye.reset();
     inputId.value = "";
@@ -145,6 +151,7 @@ function reinitialiserFormulaire() {
     });
 });
 
+/** Remplit les listes d'agences du formulaire et du filtre employé. */
 function remplirAgences() {
     const agences = lire("agences");
 
@@ -292,6 +299,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
+/** Exporte la liste filtrée des employés dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 

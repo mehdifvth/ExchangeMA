@@ -5,6 +5,7 @@ const transaction = lire("transactions").find((item) => item.id === id);
 if (!transaction) {
     window.location.href = "transactions.html";
 } else {
+    /** Affiche les informations détaillées de la transaction sélectionnée. */
     function afficherTransaction() {
         document.querySelector("#detClient").textContent = transaction.client;
         document.querySelector("#detConversion").textContent = `${transaction.source} ${t("vers")} ${transaction.cible}`;

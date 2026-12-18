@@ -11,6 +11,7 @@ if (!employe) {
         Responsable: "poste_responsable"
     };
 
+    /** Affiche les informations détaillées de l'employé sélectionné. */
     function afficherEmploye() {
         document.querySelector("#detnom").textContent = employe.nom;
         document.querySelector("#detposte").textContent = t(postes[employe.poste] || employe.poste);

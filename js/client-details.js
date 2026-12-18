@@ -5,6 +5,7 @@ const client = lire("clients").find((item) => item.id === id);
 if (!client) {
     window.location.href = "clients.html";
 } else {
+    /** Affiche les informations détaillées du client sélectionné. */
     function afficherClient() {
         document.querySelector("#detnom").textContent = client.nom;
         document.querySelector("#dettele").textContent = client.tele;

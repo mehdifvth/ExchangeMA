@@ -5,6 +5,7 @@ const devise = lire("devises").find((item) => item.id === id);
 if (!devise) {
     window.location.href = "devises.html";
 } else {
+    /** Affiche les informations détaillées de la devise sélectionnée. */
     function afficherDevise() {
         document.querySelector("#detCode").textContent = devise.code;
         document.querySelector("#detNom").textContent = devise.nom;

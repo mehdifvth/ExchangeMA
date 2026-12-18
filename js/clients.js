@@ -28,6 +28,7 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+/** Affiche une notification de succès liée à une opération sur les clients. */
 function afficherNotificationClient(cle) {
     messageClient.dataset.i18n = cle;
     messageClient.textContent = t(cle);
@@ -37,6 +38,7 @@ function afficherNotificationClient(cle) {
 }
 
 // ===== Démarrage =====
+/** Initialise les données puis affiche la première liste des clients. */
 async function demarrer() {
     await initialiserDonnees();
     afficherclients();
@@ -48,6 +50,7 @@ const filtreVille = document.querySelector("#filtreVille");
 let colonneTri = "nom"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
+/** Recherche, filtre et trie les clients selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("clients");
 
@@ -82,6 +85,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
+/** Affiche la page courante des clients dans le tableau avec pagination. */
 function afficherclients() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -122,6 +126,7 @@ function afficherclients() {
 document.addEventListener("langueChangee", afficherclients);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
+/** Vérifie le téléphone, le nom et la ville du formulaire client. */
 function valider() {
     const nom = inputNom.value.trim();
     const tele = inputTele.value.trim();
@@ -133,6 +138,7 @@ function valider() {
     return "";
 }
 
+/** Remet le formulaire client en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formclient.reset();
     inputId.value = "";
@@ -277,6 +283,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
+/** Exporte la liste filtrée des clients dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 

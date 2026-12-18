@@ -6,32 +6,44 @@ if (!session) {
     document.querySelector("#nomUtilisateur").textContent = session.nom;
 }
 
-document.querySelector("#btnDeconnexion").addEventListener("click", () => {
+/** Supprime la session courante puis redirige l'utilisateur vers la connexion. */
+function deconnecter() {
     localStorage.removeItem("session");
     window.location.href = "index.html";
-});
+}
+
+document.querySelector("#btnDeconnexion").addEventListener("click", deconnecter);
+
 const btnMenu = document.querySelector("#btnMenu");
 const sidebar = document.querySelector(".sidebar");
 
-btnMenu.addEventListener("click", () => {
+/** Ouvre ou ferme le menu lateral sur les petits écrans. */
+function basculerMenu() {
     sidebar.classList.toggle("ouvert");
-}); 
+}
+
+btnMenu.addEventListener("click", basculerMenu);
 
 const btnTheme = document.querySelector("#btnTheme");
 
-// Au chargement : on applique le thème sauvegardé
-if (localStorage.getItem("theme") === "sombre") {
-    document.body.classList.add("sombre");
+/** Applique au chargement le thème enregistré dans localStorage. */
+function appliquerThemeEnregistre() {
+    if (localStorage.getItem("theme") === "sombre") {
+        document.body.classList.add("sombre");
+    }
 }
 
-btnTheme.addEventListener("click", () => {
-    // TODO 1 : basculer le thème
+appliquerThemeEnregistre();
+
+/** Bascule entre les thèmes clair et sombre, puis mémorise le choix. */
+function basculerTheme() {
     document.body.classList.toggle("sombre");
 
-    // TODO 2 : sauvegarder le choix
     if (document.body.classList.contains("sombre")) {
         localStorage.setItem("theme", "sombre");
     } else {
         localStorage.setItem("theme", "clair");
     }
-});
+}
+
+btnTheme.addEventListener("click", basculerTheme);

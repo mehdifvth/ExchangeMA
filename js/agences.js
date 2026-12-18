@@ -29,6 +29,7 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+/** Affiche une notification de succès liée à une opération sur les agences. */
 function afficherNotificationAgence(cle) {
     messageAgence.dataset.i18n = cle;
     messageAgence.textContent = t(cle);
@@ -38,6 +39,7 @@ function afficherNotificationAgence(cle) {
 }
 
 // ===== Démarrage =====
+/** Initialise les données puis affiche la première liste des agences. */
 async function demarrer() {
     await initialiserDonnees();
     afficheragences();
@@ -48,6 +50,7 @@ const inputRecherche = document.querySelector("#recherche");
 let colonneTri = "nom"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
+/** Recherche, filtre et trie les agences selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("agences");
 
@@ -76,6 +79,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
+/** Affiche la page courante des agences dans le tableau avec pagination. */
 function afficheragences() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -116,6 +120,7 @@ function afficheragences() {
 document.addEventListener("langueChangee", afficheragences);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
+/** Vérifie les champs obligatoires du formulaire d'agence. */
 function valider() {
     const nom = inputNom.value.trim();
     const ville = inputville.value.trim();
@@ -125,6 +130,7 @@ function valider() {
     return "";
 }
 
+/** Remet le formulaire d'agence en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formagence.reset();
     inputId.value = "";
@@ -270,6 +276,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
+/** Exporte la liste filtrée des agences dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 

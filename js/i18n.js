@@ -508,11 +508,12 @@ const traductions = {
 // La langue choisie (français par défaut)
 let langue = localStorage.getItem("langue") || "fr";
 
-// Renvoie le texte d'une clé dans la langue courante
+/** Retourne la traduction d'une clé dans la langue actuellement sélectionnée. */
 function t(cle) {
     return traductions[langue][cle] || cle;
 }
 
+/** Applique la langue active aux textes, placeholders et attributs HTML. */
 function appliquerLangue() {
     document.documentElement.lang = langue;
     document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";

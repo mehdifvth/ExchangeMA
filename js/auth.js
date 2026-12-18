@@ -3,6 +3,7 @@ const inputEmail = document.querySelector("#email");
 const inputPassword = document.querySelector("#password");
 const erreur = document.querySelector("#erreur");
 
+/** Affiche une erreur localisée à partir d'une clé de traduction. */
 function afficherErreur(cle) {
     erreur.dataset.i18n = cle;
     erreur.textContent = t(cle);

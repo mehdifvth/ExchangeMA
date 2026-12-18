@@ -31,6 +31,7 @@ let pageCourante = 1;
 
 let idASupprimer = null; // l'id en attente de confirmation
 
+/** Affiche une notification localisée après une opération sur une transaction. */
 function afficherNotificationTransaction(cle, etat) {
     messageTransaction.dataset.i18n = cle;
     messageTransaction.textContent = t(cle);
@@ -39,8 +40,7 @@ function afficherNotificationTransaction(cle, etat) {
     messageTransaction.hidden = false;
 }
 
-
-
+/** Remplit la liste des clients disponibles dans le formulaire. */
 function remplirClients() {
     const clients = lire("clients");
 
@@ -52,6 +52,7 @@ function remplirClients() {
     });
 }
 
+/** Remplit les sélecteurs de devises source, cible et filtre. */
 function remplirDevises() {
     const devises = lire("devises");
     const selecteursDevise = [selectSource, selectCible, filtreSource, filtreCible];
@@ -75,6 +76,7 @@ function remplirDevises() {
 }
 
 // ===== Démarrage =====
+/** Initialise les données, remplit les sélecteurs puis affiche les transactions. */
 async function demarrer() {
     await initialiserDonnees();
     remplirClients();
@@ -87,6 +89,7 @@ const inputRecherche = document.querySelector("#recherche");
 let colonneTri = "client"; // colonne actuellement triée
 let sensTri = 1;         // 1 = ascendant, -1 = descendant
 
+/** Recherche, filtre et trie les transactions selon les contrôles de la page. */
 function obtenirListe() {
     let liste = lire("transactions");
 
@@ -115,6 +118,7 @@ function obtenirListe() {
 }
 
 // ===== Affichage =====
+/** Affiche la page courante des transactions dans le tableau avec pagination. */
 function affichertransactions() {
     const liste = obtenirListe();
     const parPage = Number(selectParPage.value);
@@ -158,6 +162,7 @@ function affichertransactions() {
 document.addEventListener("langueChangee", affichertransactions);
 
 // ===== Validation : renvoie un message d'erreur, ou "" si tout va bien =====
+/** Vérifie les données obligatoires du formulaire de transaction. */
 function valider() {
     const client = inputClient.value.trim();
     const date = inputDate.value.trim();
@@ -173,6 +178,7 @@ function valider() {
     return "";
 }
 
+/** Remet le formulaire transaction en mode ajout et efface ses messages. */
 function reinitialiserFormulaire() {
     formtransaction.reset();
     inputId.value = "";
@@ -188,6 +194,7 @@ function reinitialiserFormulaire() {
         messageForm.textContent = valider();
     });
 });
+/** Calcule le montant converti à partir des taux des devises source et cible. */
 function calculerResultat(montant, source, cible) {
     const devises = lire("devises");
 
@@ -337,6 +344,7 @@ selectParPage.addEventListener("change", () => {
 
 const btnExport = document.querySelector("#btnExport");
 
+/** Exporte la liste filtrée des transactions dans un fichier CSV. */
 function exporterCSV() {
     const liste = obtenirListe(); // toute la liste filtrée et triée, pas seulement la page affichée
 
