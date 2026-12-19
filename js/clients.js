@@ -1,4 +1,4 @@
-// ===== Éléments de la page =====
+//Éléments de la page
 const corpsTableau = document.querySelector("#corpsTableau");
 const formclient = document.querySelector("#formclient");
 const messageForm = document.querySelector("#messageForm");
